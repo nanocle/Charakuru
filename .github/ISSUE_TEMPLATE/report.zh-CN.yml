@@ -5,7 +5,7 @@ body:
     attributes:
       value: |
         不接受 Pull Request。请只提供必要信息，不要提交认证信息、个人资料和路径、非公开素材、原始模型、完整项目或完整聊天。截图和错误摘录中也请移除私人内容。
-        商业许可和再分发咨询请联系 divedesign.info@gmail.com，不要公开财务资料。
+        许可相关问题请联系 divedesign.info@gmail.com，不要公开财务资料。
   - type: dropdown
     id: kind
     attributes:

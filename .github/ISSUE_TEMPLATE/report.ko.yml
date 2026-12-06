@@ -5,7 +5,7 @@ body:
     attributes:
       value: |
         PR은 받지 않습니다. 필요한 정보만 적고 인증 정보, 개인 정보·경로, 비공개 소재, 원본 모델, 전체 프로젝트나 대화를 첨부하지 마세요. 이미지·오류에서도 개인 정보를 지워 주세요.
-        상업적 이용·재배포 문의는 divedesign.info@gmail.com으로 보내고 재무 정보는 공개하지 마세요.
+        라이선스 문의는 divedesign.info@gmail.com으로 보내고 재무 정보는 공개하지 마세요.
   - type: input
     id: version
     attributes:

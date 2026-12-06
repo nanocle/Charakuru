@@ -1,212 +1,257 @@
 <p align="center">
-  <img src="docs/images/readme-hero.png" alt="Charakuru (きゃらくる): AI Character Modeling Kit, sponsored by Tripo" width="100%">
+  <img src="docs/images/readme-hero.png" alt="Charakuru (きゃらくる): AI character modeling kit. Sponsored by Tripo" width="100%">
 </p>
 
 <h1 align="center">Charakuru / きゃらくる</h1>
 
 <p align="center">
-  A kit for turning one character illustration into a VRM avatar, sharing the work with an AI agent.
+  A kit for making a VRM 1.0 avatar from one full-body image of a character.
 </p>
 
 <p align="center">
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="docs/tutorial.md"><b>Tutorial</b></a> ·
-  <a href="https://github.com/nanocle/Charakuru/releases">Download (Releases)</a> ·
-  <a href="docs/license.md">Terms of Use</a> ·
-  <a href="https://discord.gg/tripoai"><b>Discord</b></a>
+  <b>English</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a><br>
+  <a href="https://github.com/nanocle/Charakuru/releases">Download</a> ·
+  <a href="https://www.tripo3d.ai/3d-tools/3d-avatar-maker-by-nano-charakuru">Official page</a> ·
+  <a href="https://discord.gg/tripoai">Discord</a> ·
+  <a href="#license">License</a>
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-22d3ee">
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-22%2B-5fa04e">
+  <img alt="version" src="https://img.shields.io/badge/version-2.0.0-22d3ee">
   <img alt="output" src="https://img.shields.io/badge/output-VRM%201.0-a78bfa">
+  <img alt="agent" src="https://img.shields.io/badge/agent-Claude%20Code%20%7C%20Codex-f97316">
   <img alt="license" src="https://img.shields.io/badge/license-source--available-64748b">
 </p>
 
-## 💬 Join the Discord community!
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/readme/showcase-dance.gif" alt="An avatar made with Charakuru, dancing" width="100%"></td>
+    <td width="50%"><img src="docs/images/readme/showcase-lobby.gif" alt="An avatar made with Charakuru, shown on a game lobby screen" width="100%"></td>
+  </tr>
+</table>
+<p align="center"><sub>Examples of avatars made with Charakuru</sub></p>
 
-Tripo has kindly set up a **dedicated Charakuru category** on its official Discord server!
+## What is Charakuru
 
-Ask questions, share feedback, and show off the avatars and other creations you've made with Charakuru. You're also welcome to chat with fellow creators and Nano (ナノ), the creator of Charakuru!
+Charakuru is a kit for making a VRM 1.0 avatar from one full-body image of a character. It consists of a production app that you start on your PC and use in the browser, and production procedures (Skills) that an AI agent (Claude Code or Codex) uses.
 
-We'll also use this space to announce upcoming events, including contests using Charakuru. Whether you're curious about trying the kit or already working on a project, come say hello!
+Production is divided into seven steps. The agent follows the Skills to generate the images, make the 3D models with Tripo, assemble the model, set up the bones and swaying parts, and create the expressions. You check the result of each step in the app, tell the agent what to fix, and request the next step.
 
-**[👉 Join the official Tripo Discord](https://discord.gg/tripoai)**
+The finished avatar can be exported as a VRM 1.0 file that includes the bones, swaying parts and expressions. It can be used in streaming software, viewers and other applications that support VRM.
 
-Once you've joined, head to the dedicated Charakuru category!
-
-## What is Charakuru?
-
-A character modeling support kit powered by Tripo's Smart Mesh.
-
-Creating high-quality character models with Tripo alone has been difficult, making workflow research and Blender knowledge essential. This kit solves that problem.
-
-It packages an original workflow devised by Nano into a local app and agent Skills, distributing it in a form users can reproduce.
-You can leave Tripo and Blender operations, rigging, and other complex setup work to GPT-6.1 Sol or GPT-6 Astra.
-
-Some steps still need a human, but you don't need to operate Blender yourself. Everything can be done through simple controls in the local app.
-This practical kit aims for a good balance: more realistic than handing everything off to an AI agent, and easier than doing everything by hand!
-
-The learning curve might be a little steep.
-If anything feels difficult or unclear, we'd appreciate your feedback in an issue!
-
-All you need is a single full-body illustration to create a VRM model.
-
-> [!WARNING]
-> **This kit is still in development.**
->
-> Some documentation hasn't caught up yet, and there are bugs and missing features. Thank you for your understanding.
->
-> **These docs were written by AI.**
->
-> They can be a little hard for people to read. We recommend opening this repository (or the extracted release folder) in a coding agent such as Codex or Claude Code, and learning about the kit by talking with the agent.
->
-> For example: "Read README.md and AGENTS.md and tell me what this kit can do."
-
-<p align="center">
-  <img src="docs/images/en/overview-strip.jpg" alt="From the illustration to 8 images, a 3D model and motion review" width="100%">
-</p>
-<p align="center"><sub>Example: 海月 みる (Miru Umitsuki). Left to right: illustration → 8 images painted by the agent → 3D model → in-app motion review.</sub></p>
-
----
-
-## How it feels to use
-
-You go back and forth between **reviewing in the app** and **asking in the chat**, five times.
-
-<p align="center">
-  <img src="docs/images/en/workflow.svg" alt="Workflow: you review, the agent works" width="760">
-</p>
-
-1. When you're happy with a step, press the app's continue button and **copy the request** it shows.
-2. Paste it into your chat with the agent (Codex) and send it.
-3. When the agent finishes, the app switches to the new state on its own and stops at the next checkpoint.
-
-There's no exporting, importing or re-saving files by hand. The agent never moves past a checkpoint on its own, and you are the one who picks the candidates.
-
-Compare model candidates in a dialog and reopen it with Choose model candidates in the model editor. The editor focuses on proportions; all three reference views share character height and foot level. Selecting a different candidate after texturing creates a separate project copy and preserves the original. Save the finished VRM at the end of Motion check.
+### Features
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/en/05-images-front.jpg" alt="Reviewing the 8 images"></td>
-    <td width="33%"><img src="docs/images/en/11-candidates-decided.jpg" alt="Choosing the head and body candidates"></td>
-    <td width="33%"><img src="docs/images/en/17-review-walk.jpg" alt="Checking the motion with a walk cycle"></td>
+    <td width="50%" valign="top">
+      <b>📚 Production procedures included as Skills</b><br><br>
+      Turning a model generated with Tripo into a VRM avatar involves splitting parts, UVs, textures, bones, weights, swaying parts and expressions, along with knowing the order and settings for each. Charakuru collects the procedures the author has tested into Skills, and the agent works by following them.
+    </td>
+    <td width="50%" valign="top">
+      <b>🧰 The agent operates Blender</b><br><br>
+      Blender is used to set up the bones, swaying parts and expressions and to export the VRM, but the agent does the operating. No step requires you to open Blender and work in it.
+    </td>
   </tr>
   <tr>
-    <td><b>Review images</b><br><sub>Head (with hair) and body, four views each. You can ask to fix a single image.</sub></td>
-    <td><b>Pick 3D candidates</b><br><sub>Rotate and compare four candidates for the head and four for the body.</sub></td>
-    <td><b>Check the motion</b><br><sub>Watch shoulders and knees bend in a walk cycle.</sub></td>
+    <td width="50%" valign="top">
+      <b>👀 The result is checked at each step</b><br><br>
+      The agent stops after finishing a step, and the result appears in the app. You review it before requesting the next step. Partial redos are also possible, such as marking an image and asking for it to be redrawn, or remaking only the head mesh or only the body mesh.
+    </td>
+    <td width="50%" valign="top">
+      <b>💾 Data stays on your PC</b><br><br>
+      The production app runs on your PC, and characters are saved automatically. Tripo and the agent are used with your own accounts.
+    </td>
   </tr>
 </table>
 
-## Design ideas
+### The finished model
+
+The finished model has about 100,000 polygons. It uses a quad-based mesh generated with Tripo's Smart Mesh, so the edge flow is clean and the model is suited to editing in Blender and similar tools. Because the polygon count is kept low, the model is light and can also be used in games, dance videos and similar work.
 
 <p align="center">
-  <img src="docs/images/en/kit-structure.svg" alt="How the app, project.charakit and the agent fit together" width="760">
+  <img src="docs/images/readme/model-luna-layout.jpg" alt="Three images (full body, face, lower body), each comparing the textured view with the wireframe side by side" width="100%"><br>
+  <sub>Shirayuki Luna (left of each image: the finished model / right: grey shading and wireframe)</sub>
 </p>
 
-- **You decide, the agent works.** You handle five things: importing the illustration, reviewing images, choosing candidates, adjusting proportions and checking motion. Splitting, sorting, exporting and registering files is the agent's job, not homework for you.
-- **It always stops at checkpoints.** The agent never picks a candidate for you. When something needs a visual judgement, it shows you the spot and asks.
-- **One project file.** The project lives in a single `project.charakit`. No dated copies or "final2" files pile up. Restarting the app from the same folder reopens where you left off.
-- **Runs on your computer.** The app runs locally and starts without `npm install`. External services such as image generation and Tripo are used with your own accounts.
+### How it works
+
+| | Step | What happens |
+| :---: | --- | --- |
+| <img src="docs/images/readme/en/1-source.jpg" width="180" alt="Source"> | **1. Source** | You load the character image and write the features to keep. |
+| <img src="docs/images/readme/en/2-images.jpg" width="180" alt="Images"> | **2. Images** | The agent draws the head and the body from four directions each, eight images in total. You check them and ask for redraws if needed. |
+| <img src="docs/images/readme/en/3-mesh-check.jpg" width="180" alt="Mesh check"> | **3. Mesh check** | The agent makes 3D models of the head and body with Tripo. You turn them around to check them, then decide. |
+| <img src="docs/images/readme/en/4-proportions.jpg" width="180" alt="Proportions"> | **4. Proportions** | The agent splits the models, creates the UVs and textures, and assembles them. You adjust the size and position of the head and body. |
+| <img src="docs/images/readme/en/5-rigging.jpg" width="180" alt="Rigging"> | **5. Rigging** | The agent sets up the bones, weights and swaying parts. You move the joints and swaying parts to check them. |
+| <img src="docs/images/readme/en/6-expressions.jpg" width="180" alt="Expressions"> | **6. Expressions** | The agent makes the expressions and mouth shapes. You check them one by one and ask for them to be remade if needed. |
+| <img src="docs/images/readme/en/7-test.jpg" width="180" alt="Test"> | **7. Test** | You check the movement with motions, enter the model information and mark the model as finished. |
+
+After the model is finished, you can export the VRM or request touch-ups to colours, shapes, swaying parts and expressions. Each screen is described in detail in "[Screens](#screens)" at the end of this page.
 
 ## What you need
 
-| | Used for |
+| | |
 | --- | --- |
-| **Node.js 22 or later** | Running the app. |
-| **A desktop Chromium-based browser** (Chrome, etc.) | Opening the app. |
-| **Codex** with image generation and browser control | The agent that does the work. It paints images, operates Tripo in the browser and drives Blender. |
-| **A Tripo account** (signed in in the browser) | 3D candidates, retexturing and rigging. |
-| **Blender 5.2**, **VRM Add-on for Blender**, **Blender MCP** | Weights, physics and VRM export. |
-| **An illustration you're allowed to use** | PNG / JPEG / WebP, up to 20 MB. A full-body character sheet works well. |
+| 💻 PC | Windows or macOS |
+| 🤖 Agent | Claude Code or Codex |
+| 🧊 Tripo Studio account | Tripo credits are used to generate the 3D models |
+| 🖼️ Image | A full-body image of a character you like, which you have the right to use (PNG, JPEG or WebP) |
 
-Accounts, terms and fees for external services are your own. The agent checks what's missing at the start and tells you.
+The agent checks for and prepares what the app needs to run: Node.js, Blender, VRM Add-on for Blender and Tripo Studio MCP (and Claude in Chrome when using Claude Code).
 
 ## Getting started
 
-1. Download **`charakuru-1.1.0-….zip`** from [Releases](https://github.com/nanocle/Charakuru/releases) and extract it to any folder you can write to.<br><sub>GitHub's automatic "Source code" archive contains only these documents, not the kit.</sub>
-2. Open the extracted folder in Codex and ask:
+> [!TIP]
+> **If you are subscribing to Tripo for the first time**<br>
+> Sign up through Charakuru's invite link below and you get **60% off your first month of a subscription + 500 bonus credits**!<br>
+> Check the link for details and conditions.
+>
+> <a href="https://tripo.pxf.io/ZVeGLR?p.invite_code=IVLLEH"><img alt="Sign up with the invite link" src="https://img.shields.io/badge/Sign%20up%20with%20the%20invite%20link-Tripo%20Studio-facc15?style=for-the-badge"></a>
+
+1. Ask Claude Code or Codex as follows.
 
    ```text
-   Read the root AGENTS.md and help me start creating a character with this kit.
+   Set up the kit from https://github.com/nanocle/Charakuru and start the app.
    ```
 
-3. The agent checks your setup and starts the app. Open `http://127.0.0.1:8766` in your browser and you're ready.
-
-To start it yourself, run `npm start` in the extracted folder.
-
-Then follow the **[tutorial](docs/tutorial.md)**, which walks through your first avatar screen by screen.
-
-New agent requests use the `begin` command to avoid Codex on Windows mistaking the old `start` argument and a URL for a URL launch. If an old request is rejected with `blocked by policy`, see the [recovery steps](docs/tutorial.md#a-start-command-is-blocked-by-policy-in-codex-on-windows) and copy a new request from the updated kit.
-
-## What's in the kit
-
-| | |
-| --- | --- |
-| `AGENTS.md` | The agent's starting point: requirements, stages and saving rules. |
-| `public/`, `server.mjs` | The local review app. |
-| `skills/` | Nine Skills for the production workflow. |
-| `scripts/` | Scripts the agent uses to update the project. |
-| `assets/donor/weighted-body.blend` | The base body used for weight transfer. |
-| `docs/` | The tutorial, the motion review guide and plain-language terms in English, Japanese, Korean and Simplified Chinese. |
+2. The agent downloads the kit, prepares the required tools and starts the app. When you are asked to confirm an installation or a command, check what it is and allow it. You sign in to Tripo Studio MCP yourself.
+3. The app opens in the browser. The first time only, you choose the agent to use and how images are made.
+4. Load an image with "New" on the home screen.
 
 <details>
-<summary>The nine Skills</summary>
+<summary><b>For agents: setting up the kit</b></summary>
 
-| Skill | Used for |
-| --- | --- |
-| `charakit-project` | Checking, reading and updating the project file |
-| `character-parts-images` | Painting the head (with hair) and body in four views: 8 images |
-| `character-three-views` | Full-body reference views for proportion adjustment |
-| `character-material-brushup` | Finishing the painting and materials without changing the design |
-| `tripo-agent-workflow` | Tripo candidates, part sorting, UV and retexturing, rigging |
-| `tripo-studio-download` | Receiving exported Tripo Studio models and checking the saved files |
-| `avatar-weight-transfer` | Separating swinging parts and transferring weights from the base body |
-| `avatar-spring-setup` | Hair and outfit physics, VRM export and checking |
-| `tripo-character-setup` | Detailed rigging from joint markers you place (only when you choose it) |
+1. Download the latest `charakuru-<version>-….zip` from [Releases](https://github.com/nanocle/Charakuru/releases). The "Source code" ZIP that GitHub adds automatically does not contain the kit.
+2. Extract it to a short path outside synced folders (OneDrive, Dropbox, iCloud Drive and so on), for example `C:\charakuru` or `~/charakuru`.
+3. Check for the following. If anything needs to be installed, get the user's permission first.
+   - Node.js 22 or later
+   - Blender 5.2 or later and VRM Add-on for Blender
+   - Tripo Studio MCP (the user signs in)
+   - For Claude Code, Claude in Chrome (used for image generation in Tripo Studio)
+
+   Details: [Setting up Claude Code](docs/setup-claude.md) / [Setting up Codex](docs/setup-codex.md)
+4. Start the app with `start-windows.cmd` (Windows) or `start-mac.command` (macOS), or by running `npm start` in the kit folder. The app opens at `http://127.0.0.1:8766/app/`. Do not close the window that opens when it starts.
+5. Read `AGENTS.md` in the kit folder. Then tell the user to load an image with "New" in the app. After that, requests come from the user as request text copied from the app.
 
 </details>
 
-## Current limitations
+## Making requests
 
-- Copying a request does not start the agent. Paste it into the chat and send it, and keep the app open while it works.
-- New characters start with a neutral face and a fixed gaze. Use the optional Expressions tab to create or import expressions; gaze animation is not included.
-- Motion review automatically shows the checked VRM, even before model information is registered. Walking and physics start enabled. You decide whether the appearance is satisfactory.
-- **Export VRM** opens the model information form. Confirm the name, authors and usage terms, then save the information and download in one step. The model, materials and springs match motion review; the information is saved with the project for future exports. No agent request is needed.
-- The UI supports English, Japanese, Korean and Simplified Chinese. Standard production requests and reports follow the selected language, even when bundled references are in another language.
-- When moving your work, keep the whole project folder with the finished VRM and Blend files, not just `project.charakit`.
+Clicking the request button at the bottom right of each step (such as "Request the images") shows the request text. Click "Copy the request", then paste it into the Claude Code or Codex chat and send it. You can also add to the request text.
 
-## Terms of Use
+While the agent is working, the right side of the app shows the work steps and progress. When the work is done, the app switches to the screen for the next step. To stop partway, click "Stop the work"; the step goes back to where it was before the request. One character can be worked on at a time.
 
-You may freely use the kit for non-commercial and commercial purposes within the following conditions.
+## Official page and community
 
-Contact Nano in advance before redistributing the kit or integrating it into a product or service that provides kit code to users.
+### 📣 Charakuru official page
 
-Private modification and copying are OK.
+Tripo's official website has a page introducing Charakuru. It has information on events and offers, related products, and examples made by other users. Take a look.
 
-You must not extract bundled assets alone to take them outside the kit or redistribute them separately.
+<a href="https://www.tripo3d.ai/3d-tools/3d-avatar-maker-by-nano-charakuru"><img alt="Visit the official page" src="https://img.shields.io/badge/Visit%20the%20official%20page-tripo3d.ai-111827?style=for-the-badge"></a>
 
-To the extent permitted by law, we accept no liability for damage arising from use of this kit.
+### 💬 Tripo official Discord
 
-If your entire business's annual revenue and cumulative funding are **both below ¥100 million**, you may use the Kit within the standard License conditions without a separate agreement or registration. If **either is ¥100 million or more**, contact Nano and obtain a separate written license agreement with the Licensor or an authorized representative before starting or continuing commercial or business use. Revenue and funding are not added together.
+<a href="https://discord.gg/tripoai"><img src="docs/images/readme/discord-tripo.jpg" alt="Tripo official Discord" width="100%"></a>
 
-Assess annual revenue using the **most recently completed fiscal year**. If there is no defined fiscal year, use the preceding twelve months; if no fiscal year has yet ended, use actual revenue since the business began, limited to the preceding twelve months. Do not annualize revenue for a business operating for less than twelve months or for a short initial fiscal year. Reassess cumulative funding when funds are received, regardless of the fiscal year. See [Terms of Use explained](docs/license.md) for calculation details and agreement timing.
+The Tripo official Discord has a category for Charakuru. You can use it to ask questions about using the kit, share the avatars you make, and talk with the author (Nano) and other users. Events such as contests are also announced there. Come join us.
 
-Read the formal license [here](LICENSE).
+<a href="https://discord.gg/tripoai"><img alt="Join the Discord" src="https://img.shields.io/badge/Join%20the%20Discord-Tripo%20AI-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+
+## Notes
+
+- **Storage location**: Characters are saved automatically outside the kit folder and remain when you replace the kit with a newer version. The folder is `%APPDATA%\Charakuru\characters` on Windows and `~/Library/Application Support/Charakuru/characters` on macOS. Deleted characters are moved to the trash (`.trash`) inside this folder.
+- **Kit location**: If the kit is placed in a synced folder or under a long path, files may fail to open and the work may fail.
+- **Antivirus software**: If the launcher or Blender is stopped, check the quarantine list of your antivirus software.
+- How the expressions are made is described in detail in [Expression authoring](docs/expression-authoring.ja.md) (Japanese).
+
+## License
+
+- Free to use, personally or for work. Private changes and copies are allowed.
+- A business whose annual revenue or total funding raised is JPY 100 million or more needs a separate agreement before using it for work.
+- The models you make are yours to use. You can sell and distribute them, including on BOOTH and ELYTH.
+- Redistributing the kit, or building it into another product or service, is currently not allowed.
+- You must not extract the bundled assets alone to take them out of the kit or redistribute them.
+
+The formal terms are in [LICENSE](LICENSE). For more detail, see [Terms of use explained](docs/license.md). For anything unclear, contact divedesign.info@gmail.com.
 
 ## Reporting issues
 
-Please report problems and ideas through [Issues](https://github.com/nanocle/Charakuru/issues), following [the reporting guide](CONTRIBUTING.md). Pull requests are not accepted.
+Charakuru is still in development. Please report steps that did not work and suggestions for improvement in [Issues](https://github.com/nanocle/Charakuru/issues), following [the reporting guide](CONTRIBUTING.md). Pull requests are not accepted.
+
+## Screens
+
+What you can do on each screen.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/home.jpg" alt="The Home screen" width="100%"><br>
+      <b>Home</b><br>
+      Shows the list of characters you have made next to a 3D view of the selected character. "New" adds a character, and "Open" opens the step in progress or the preview of a finished character. Renaming, duplicating and deleting are also done here.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/1-source.jpg" alt="The Source step" width="100%"><br>
+      <b>1. Source</b><br>
+      Load the character image. In "Features to keep", write points the images should keep when they are drawn (for example, the eyes have different colours). "Request the images" requests the next step.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/2-images.jpg" alt="The Images step" width="100%"><br>
+      <b>2. Images</b><br>
+      Check the eight images the agent drew (front, left, right and back views of the head and the body) side by side with the source image. You can mark an image you want fixed, write what to change, and request a redraw. "Request the meshes" moves on to the step that makes 3D models from the eight images.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/3-mesh-check.jpg" alt="The Mesh check step" width="100%"><br>
+      <b>3. Mesh check</b><br>
+      Turn the head and body meshes made with Tripo to check them. The vertex, polygon and material counts are also shown. You can remake only the head or only the body. "Use this pair" moves on to splitting, UVs, textures and assembly.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/4-proportions.jpg" alt="The Proportions step" width="100%"><br>
+      <b>4. Proportions</b><br>
+      Adjust the size and position of the head and body on the textured model. There are three views (free, front and side) and a height scale. You can also set the height, adjust values numerically, and compare the model with the three-view drawing or the source image. "Request rigging" moves on to the rigging step.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/5-rigging.jpg" alt="The Rigging step" width="100%"><br>
+      <b>5. Rigging</b><br>
+      Switch the display to check the standard bones and the bones of swaying parts such as hair and skirts. Move the arms, elbows, knees, torso twist and head tilt with sliders to check how the joints deform. You can also check how the swaying parts move. "Request expressions" moves on to the next step.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/6-expressions.jpg" alt="The Expressions step" width="100%"><br>
+      <b>6. Expressions</b><br>
+      Check expressions such as smile, anger, sadness, surprise, blink and wink one at a time in a close-up of the face. You can adjust the strength of an expression, check the mouth shapes (A, I, U, E, O) and play them in sequence, and check the automatic blinking. If something needs fixing, write what to change and click "Redo the expressions"; if not, click "Go on to the test drive".
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/7-test.jpg" alt="The Test step" width="100%"><br>
+      <b>7. Test</b><br>
+      Play motions such as walking and idling to check how the body and face move. You can also register your own VRMA motions and try them. Enter the VRM model information, such as the name, author and terms of use, and click "Mark as finished" to complete production.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/preview.jpg" alt="The Preview of a finished character" width="100%"><br>
+      <b>Preview</b><br>
+      Try motions and expressions on the finished character. "Export VRM" saves a VRM 1.0 file. "Remake…" lets you choose a step to redo. You can also keep the original character and remake a copy.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/free-request.jpg" alt="The Request screen" width="100%"><br>
+      <b>Request</b><br>
+      A screen for asking the agent to touch up a finished character. Choose a type from "Colours and patterns", "Small shape fixes", "Swaying parts", "Add or fix expressions" and "Something else", write what you want, and send the request. An image of the current screen can be attached to the request.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/en/settings.jpg" alt="The Settings screen" width="100%"><br>
+      <b>Settings</b><br>
+      Switches the language (Japanese, English, Korean, Simplified Chinese), the theme (light, dark), the agent (Claude, Codex) and how images are made (Tripo image generation or your own image generation). The storage location of the characters is also shown here. Readability depends on the character's colours, so switch the theme if the screen is hard to see.
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
+</table>
 
 ---
 
 <p align="center"><sub>Made by Nano (ナノ) · sponsored by Tripo</sub></p>
-
-## Expression authoring
-
-The **Expressions** tab follows Rigging. Its top button copies an agent request. Import VRM 0.x/1.0, GLB, or reopen a character kit; select expressions, combine their strengths, and adjust minimum/maximum values. Controls are disabled until expressions exist. The source model, selection and adjustments are saved in the kit. Custom names are retained. These preview settings do not rewrite the source VRM.
-
-Codex uses bundled knowledge and tools to fit a skin-only eye mask, transfer upper/lower lip motions separately, and create independent brow poses. The agent chooses correspondences by looking at the model, then refines attractive expressions with visual comparison and Blender editing. The library provides 8 eye, 10 mouth and 5 brow poses. Fixed multi-view captures, intermediate strengths and overlays support finishing; successful transfer or saving does not establish visual quality. Original geometry, UVs, materials and existing expressions are retained. Results return as optional Blend/GLB and comparison data to the same project; existing VRM exports are unchanged. See [the guide](docs/expression-authoring.ja.md). Requires Blender 5.2+ and the VRM Add-on for MToon preview. Computer Use can be used for local finishing. The expression assets were created by the kit creator and follow the same restrictions on extraction and redistribution as the other bundled assets.

@@ -1,287 +1,150 @@
 Charakuru Source-Available License and Terms of Use
-Version 1.2 — 2026-10-07
+Version 2.0 — 2026-12-06
 
-Copyright (c) 2026 Chara Kit contributors
+Copyright (c) 2026 Nano (ナノ)
 All rights reserved except as expressly granted below.
 
-This is a custom source-available license, not an OSI-approved open-source
-license and not the MIT License. The commercial-use and redistribution
-restrictions below apply to the Covered Materials, including modified versions.
+This is a custom source-available license. It is not an open-source license
+and not the MIT License.
 
-1. Definitions and scope
+1. Definitions
 
-"Licensor" means the copyright holder or holders of the Covered Materials.
-Permissions outside this License must be obtained from the Licensor or a
-representative authorized to grant them. The project maintainer is the initial
-contact; a sponsor is not, merely by sponsoring the project, the Licensor.
+"Kit" means the application code, scripts, Skills (including their
+instructions and reference text), documentation, and bundled assets supplied
+with this License as Charakuru (きゃらくる), also previously named AI Character
+Modeling Kit, ELYTH Avatar Kit, or Chara Kit, including copies and
+modifications of them. It does not include the third-party components in
+Section 7.
 
-"Covered Materials" means the original application code, scripts, Skills
-(including their instructions and reference text), and documentation supplied
-with this License as AI Character Modeling Kit, also previously named ELYTH
-Avatar Kit or Chara Kit. It includes copies and modifications of those materials.
-It does not include materials identified as separately licensed under Section 8.
+"Licensor" means the copyright holder of the Kit. Nano is the contact.
 
-"You" means the individual using the Covered Materials for their own purposes,
-or the business or organization on whose behalf they are used. An employee or
-contractor using the Kit for an organization must assess that organization's
-eligibility, not just the employee's or contractor's personal income. A person's
-unrelated employer is not counted for genuinely independent personal use.
+"You" means the individual using the Kit, or the business or organization on
+whose behalf it is used. An employee or contractor working for an organization
+is assessed as that organization.
 
 "Business Use" means use in a business, professional practice, or an
-organization's operations, including internal model production, commissioned
-work, sales of models or content, and incorporation into a product or service.
-It includes development and testing for those activities, whether or not a
-particular project has earned revenue yet.
+organization's operations, including commissioned work and selling models.
 
-"Revenue" means gross business revenue, before expenses and excluding consumption
-or sales taxes collected on behalf of tax authorities, across Your business as
-a whole, not just the Kit-based project. Use Your most recently completed fiscal
-year: the regular annual accounting period used for Your business, not a period
-chosen solely for this License. For an independent individual, use the most
-recently completed calendar year unless the business uses another regular
-fiscal year. For a business without a defined fiscal year, use the immediately
-preceding twelve months. If no fiscal year has yet ended, use actual revenue
-since the business began, limited to the immediately preceding twelve months.
-Do not annualize revenue for a business operating for less than twelve months
-or for a short initial fiscal year. An independent individual's unrelated
-employment salary and personal transfers are not business revenue.
+"Outputs" means the models, textures, images, animations, videos, and project
+data You make with the Kit.
 
-"Funding" means the cumulative external equity investment and business-purpose
-loan proceeds actually received since Your business began, including convertible
-financing. It is not limited to the preceding twelve months. Exclude revenue,
-an individual founder's unborrowed personal funds contributed to a business
-independently owned and controlled by that founder,
-personal borrowing unrelated to the business, and non-repayable grants or gifts.
-Do not count a refinancing of the same outstanding principal twice; count any
-additional proceeds. Repayment or spending of funds does not reduce this
-cumulative amount.
+2. Free use
 
-For an organization under common control with other entities, assess Revenue
-and Funding across that controlled group, excluding transfers within the group
-to avoid double counting. Control means majority ownership or the power to
-direct management. Splitting a business into projects or controlled entities
-does not create separate free allowances.
+You may download, install, run, privately copy, read, and modify the Kit free
+of charge, for personal use and for Business Use, unless Section 3 applies.
 
-If entities in a controlled group have different fiscal year-end dates, use
-each entity's most recently completed fiscal year and reassess group Revenue
-whenever any such fiscal year ends. Apply the rules above to any group entity
-without a defined or completed fiscal year.
+This includes letting AI agents and services (such as Claude Code, Codex,
+Tripo, and Blender), and staff or contractors working for You, use copies of
+the Kit only to carry out Your work. It also includes running the Kit on
+computers or servers under Your control to make Outputs for Yourself or for
+Your clients, as long as no one else receives the Kit or can use it.
 
-The financial threshold is JPY 100,000,000. Revenue and Funding are tested
-separately, not added together: reaching either threshold is sufficient.
-For amounts in other currencies, use a consistently applied, publicly available
-exchange-rate source and the rate on the date each amount was recognized or
-received. Keep sufficient records to explain Your eligibility if reasonably
-requested; this License does not authorize access to Your accounting systems.
-
-2. Free permission
-
-Subject to this License, You may download, install, run, privately copy, inspect,
-and modify the Covered Materials without a license fee if:
-
-(a) Your use is genuinely personal and outside Business Use; or
-(b) both Your Revenue and Your Funding are below the financial threshold.
-
-This permission includes eligible Business Use, internal production, use with
-AI agents and Blender, and operation of a hosted service on infrastructure
-under Your control. Making Kit code available to customers, including delivering
-the application to their browsers, is redistribution and requires Section 4
-permission even if Your business qualifies for free use.
-
-You may provide the necessary private copies to personnel and infrastructure
-or AI service providers acting solely to carry out Your permitted use, subject
-to confidentiality and no independent reuse of the Covered Materials. This is
-not permission to publish the Kit or grant customers copies or independent
-rights. You remain responsible for keeping this use within Your permission.
-
-Free use requires no registration or license payment. It remains subject to
-the redistribution restrictions. There is no limit here on the number or price
-of models You may create, but business model sales count toward Revenue.
-
-3. Business Use requiring a separate commercial agreement
+3. Larger businesses
 
 If Your Revenue OR Your Funding is JPY 100,000,000 or more, You must obtain a
-separate written commercial agreement from the Licensor before Business Use.
-This applies to both internal production and product or service integration,
-including Business Use by an individual. Downloading an update, sending an
-inquiry, or receiving an invoice alone does not authorize such use.
+separate written agreement from the Licensor before Business Use. Revenue and
+Funding are tested separately, not added together.
 
-Assess Your eligibility before starting Business Use. Reassess Revenue at the
-end of each fiscal year; the new assessment applies from the start of the next
-fiscal year, without waiting for tax filing or formal approval of accounts.
-Until then, use the same most recently completed fiscal year: revenue earned
-during the current fiscal year alone does not change that assessment. If You
-have no defined fiscal year or no completed fiscal year, monitor actual Revenue
-using the periods defined in Section 1; reaching the threshold in that period
-requires an agreement before further Business Use.
+"Revenue" means the gross revenue of Your whole business for the most recently
+completed fiscal year. If no fiscal year has ended yet, use actual revenue
+since the business began, limited to the preceding twelve months, without
+annualizing. "Funding" means the cumulative external investment and business
+loans received since the business began, excluding revenue, a founder's own
+unborrowed funds, and non-repayable grants. Assess entities under common
+control together; splitting a business does not create separate allowances.
 
-Funding is cumulative and does not use a fiscal-year or twelve-month period.
-Reassess Funding when additional qualifying funds are received; reaching its
-threshold requires an agreement before further Business Use, even during a
-fiscal year in which Your Revenue remains below the threshold.
+Reassess Revenue when each fiscal year ends and Funding when new funds are
+received. Use that complied with this License before a threshold was reached
+is not charged retroactively. The terms of any agreement are set individually,
+and the Licensor is not obliged to offer one.
 
-If You reach a threshold while using the Kit under Section 2, obtain that
-agreement before continuing Business Use. Earlier use that complied with this
-License is not retroactively charged. No automatic grace period, commercial
-trial, or evaluation-use exception is granted; any such permission must be
-given in writing. Reading the public source, GitHub activities under Section 4,
-and retaining an inactive archival copy do not themselves require a paid
-commercial agreement.
+4. No redistribution or integration
 
-Fees, duration, authorized users, integration scope, and any redistribution
-rights are negotiated in that agreement. This License sets no fixed price,
-per-user charge, automatic renewal, or obligation to offer an agreement.
-Unless expressly agreed otherwise, a commercial arrangement covers only the
-specified usage rights and access to publicly released updates during its term.
-It includes no individual support, setup assistance, commissioned production,
-custom development, guaranteed results, or promise of future updates.
+You must not:
 
-On expiry of a commercial agreement, Business Use must stop unless You have
-renewed, have other written permission, or then qualify under Section 2.
-Authorized Outputs remain subject to Section 6, not a continuing Kit fee.
+(a) redistribute the Kit or any part of it, modified or not, free or paid.
+    This includes re-uploaded ZIPs, mirrors, package registries, installers,
+    bundling with other software, and release packages published from a fork;
 
-4. GitHub forks, contributions, and redistribution
+(b) incorporate the Kit or any part of it into another product or service, or
+    let others use it, including hosting the app for others or delivering Kit
+    code to their browsers or devices.
 
-You may view and fork the public repository within GitHub, retain and modify
-such forks there, and submit issues, patches, and pull requests. This permission
-applies regardless of the financial threshold. It does not permit otherwise
-restricted Business Use. Nothing here narrows rights granted by the applicable
-GitHub Terms of Service for GitHub's operation of public repositories.
+The Licensor does not currently accept requests for permission to do these
+things.
 
-Retain this License and existing copyright, attribution, and third-party
-notices with the Covered Materials. Clearly identify material changes and
-identify a modified fork as unofficial. Include this License when permitted
-copies of individual Skills or other Covered Materials are supplied separately.
+Viewing and forking the public repository within GitHub, as GitHub's Terms of
+Service allow, is not restricted. A fork must keep this License and existing
+notices and must be identified as unofficial. It is not permission to publish
+downloads, releases, or a hosted app from it.
 
-Except for the GitHub repository activities above and private operational
-copies under Section 2, redistribution requires prior written permission from
-the Licensor. This includes free or paid copies, reposting on other sites,
-mirrors outside GitHub, re-uploaded ZIPs, package registries, installers, bundled
-applications, and independently distributed modified releases. The fork
-exception is not permission to publish separate release packages, downloads,
-or a hosted app from a fork, including through GitHub Releases or GitHub Pages.
+5. Bundled assets
 
-A commercial license fee does not by itself authorize redistribution. Any
-redistribution permission must identify its scope. Unless that permission
-expressly provides otherwise, every permitted redistribution of Covered
-Materials, modified or not, must include this License and remain subject to its
-conditions. Recipients need their own permission for use outside this License.
+The bundled assets include the weighted donor body, the expression masks and
+pose data, example images, screenshots, logos, and other media supplied with
+the Kit. They are provided only for use within the Kit's workflow and
+documentation. You must not extract those assets for standalone use outside
+the Kit, upload them to external services for independent use, or distribute
+them separately, whether for commercial or non-commercial purposes.
 
-5. Modifications and ownership
+The weighted donor body may be loaded and modified locally only for body
+fitting and weight transfer. This restriction does not apply to Your Outputs
+under Section 6. Tripo logos belong to Tripo; show them only for sponsor
+attribution, in their original colors and proportions.
 
-You retain any copyright You hold in Your original modifications. Modifying,
-translating, porting, bundling, or renaming Covered Materials does not remove
-these conditions from the Covered Materials or authorize relicensing them.
-You may not grant recipients broader rights in the Licensor's material than
-You received. This License does not require publishing private modifications.
+6. Your Outputs
 
-This License does not claim ownership of general ideas, techniques, workflows,
-or independently written implementations that do not copy protected material.
-Contributions are not an assignment of copyright. Maintainers must obtain any
-additional contributor permission needed to offer broader commercial rights;
-submitting a pull request is not an unlimited commercial relicensing grant.
+The Licensor claims no ownership, royalty, attribution requirement, or
+restriction over Your Outputs. You may use, edit, sell, license, and
+distribute them, including on BOOTH or ELYTH. These rights continue after You
+stop using the Kit or reach the Section 3 threshold.
 
-6. Models and other Outputs
+This does not cover copies of Kit code, Skills, or bundled assets embedded in
+an Output. Rights in Your source artwork, third-party material, AI-generated
+content, and external services remain subject to their own terms.
 
-"Outputs" means the models, textures, images, animations, videos, scene data,
-and user project data You produce through authorized use of the Kit. Merely
-using the Kit or its project format does not make an Output Covered Materials.
+7. Third-party components and names
 
-The Licensor claims no ownership, royalty, Kit attribution requirement, or
-redistribution restriction over Your Outputs solely because You used the Kit.
-You may use, edit, sell, license, and distribute authorized Outputs, including
-on BOOTH or ELYTH, without a separate Output permission from the Licensor.
-Those rights are not lost when You stop using the Kit, cross the financial
-threshold, or end a commercial agreement. Continued use of the Kit itself must
-still comply with Sections 2 and 3.
+Separately licensed components, listed in THIRD_PARTY_NOTICES.md, are governed
+by their own licenses, not this License. Keep their notices.
 
-Calling something an Output does not exempt a copy of Kit code, a Skill, or
-other substantial Covered Materials embedded in it from this License. Rights
-in source artwork, third-party assets, sample characters, AI-generated content,
-and external services remain subject to their own terms. No ownership or
-commercial-use clearance for such material is guaranteed by this License.
+No trademark or endorsement rights are granted. ELYTH, Tripo, OpenAI,
+Anthropic, Blender, and other names belong to their owners. External services
+require their own accounts, terms, and fees.
 
-7. Updates and separate permissions
+8. Modifications
 
-This License applies to the version of the Covered Materials with which it is
-supplied. Later license changes do not retroactively replace the terms for
-copies already received under this version. Future updates may have different
-terms. A valid separate written agreement prevails only to the extent it
-expressly grants an exception for the covered parties, materials, and use.
-No change to this License revokes rights validly granted under another license.
+You keep any copyright in Your own changes. Modifying, translating, or
+renaming the Kit does not remove this License from it, and You may not grant
+anyone broader rights in the Kit than You received.
 
-8. Third-party components, assets, and names
+9. Updates
 
-Separately licensed third-party components are governed by their own licenses,
-not the financial or redistribution restrictions in this License. In particular:
+This License applies to the version of the Kit it is supplied with. Later
+changes do not apply retroactively to copies already received.
 
-* Three.js and its bundled add-ons: public/vendor/THREE-LICENSE.txt (MIT).
-* Orbitron font: public/fonts/Orbitron-OFL.txt (SIL Open Font License 1.1).
+10. Breach
 
-Preserve those notices. Other identified third-party licenses also prevail
-for their respective components.
+Your permission ends if You materially breach this License. You must then stop
+using the Kit and remove any distribution under Your control. If You fix the
+breach within 30 days after being notified, Your permission is restored. Your
+rights in Outputs made while You had permission continue.
 
-Project-supplied bundled assets include example characters and models,
-reference artwork, screenshots, thumbnails, GIFs, videos, promotional graphics,
-logos, and the weighted donor body. They are provided for the Kit's workflow
-and documentation only. You must not extract those assets for standalone use
-outside the Kit, take or upload them to external services for independent use,
-or redistribute them separately. This prohibition applies to commercial and
-non-commercial use; a commercial software agreement does not grant those rights.
+11. No warranty; limitation of liability
 
-You may view the documentation and preserve it together with its embedded media
-in a GitHub fork permitted by Section 4. A weighted donor body supplied by the
-rights holder for this Kit may be loaded and modified locally only for body
-fitting and weight transfer, with local intermediate copies as needed. The
-donor, its meshes, rig, and intermediate fitted copies must not be taken out
-for independent use or distributed separately. This grants no rights in
-third-party donor material.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE KIT IS PROVIDED "AS IS",
+WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. AI-ASSISTED WORKFLOWS
+MAY BE EXPERIMENTAL AND MAY REQUIRE MANUAL CORRECTION.
 
-These restrictions do not apply to Your own authorized Outputs under Section 6
-or override separately licensed third-party components. Tripo sponsor logos
-remain Tripo-owned; preserve their original colors and proportions when showing
-them for sponsor attribution. No right to reuse those logos independently is
-granted.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR IS NOT LIABLE
+FOR DAMAGES ARISING FROM THE KIT OR ITS USE, INCLUDING LOST PROFITS, LOST DATA,
+BUSINESS INTERRUPTION, OR THIRD-PARTY SERVICE COSTS.
 
-No trademark or endorsement rights are granted. ELYTH, Tripo, OpenAI, Blender,
-and other names remain subject to their respective owners' rights. Sponsorship
-does not imply ownership, support obligations, or endorsement of modified forks.
-External services and tools require their own accounts, terms, and fees.
+12. Language and contact
 
-9. Breach and termination
-
-Permission under this License ends if You materially breach its conditions.
-You must stop the activities for which You no longer have permission and remove
-unauthorized distributions under Your control. If You cure the breach within
-30 days after receiving written notice of it, permission is reinstated unless
-You previously received a notice of the same type of breach. Otherwise,
-reinstatement requires written permission. Cure does not authorize unlicensed
-use during the breach or waive claims arising from it. A separate commercial
-agreement may specify its own termination and cure rules.
-
-The provisions about retained notices, ownership, authorized Outputs,
-third-party rights, disclaimers, and liability continue as applicable after
-termination. Non-waivable rights under applicable law are unaffected.
-
-10. No warranties; limitation of liability
-
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COVERED MATERIALS ARE
-PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
-NON-INFRINGEMENT, ACCURACY, COMPATIBILITY, OR UNINTERRUPTED OPERATION. SKILLS
-AND AI-ASSISTED WORKFLOWS MAY BE EXPERIMENTAL AND MAY REQUIRE MANUAL CORRECTION.
-
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR AND CONTRIBUTORS
-ARE NOT LIABLE FOR DAMAGES ARISING FROM THE COVERED MATERIALS OR THEIR USE,
-INCLUDING LOST PROFITS, LOST DATA, BUSINESS INTERRUPTION, OR THIRD-PARTY
-SERVICE COSTS. THESE EXCLUSIONS DO NOT APPLY WHERE LIABILITY CANNOT LAWFULLY
-BE EXCLUDED, AND DO NOT OVERRIDE EXPRESS OBLIGATIONS IN A SEPARATE AGREEMENT.
-
-11. Language and inquiries
-
-This English text is authoritative. Japanese explanations are provided for
-convenience and do not add permissions or restrictions to this License.
-For commercial use or redistribution permission, email the project maintainer
-at divedesign.info@gmail.com. Report bugs and unsuccessful workflows through
-GitHub Issues in the official project repository. Do not post confidential
-financial information or restricted character assets in a public issue.
+This English text is authoritative. Translations and explanations are provided
+for convenience only. For questions about this License or a Section 3
+agreement, email divedesign.info@gmail.com.
+Report bugs through GitHub Issues in the official repository. Do not post
+financial information or restricted assets in a public issue.

@@ -5,207 +5,253 @@
 <h1 align="center">きゃらくる / Charakuru</h1>
 
 <p align="center">
-  キャラクターのイラスト1枚から、AIエージェントと分担して VRM アバターを作るためのキットです。
+  キャラクターの全身画像1枚から、VRM 1.0 のアバターを制作するキットです。
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.ko.md">한국어</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="docs/tutorial.ja.md"><b>チュートリアル</b></a> ·
-  <a href="https://github.com/nanocle/Charakuru/releases">ダウンロード（Releases）</a> ·
-  <a href="docs/license.ja.md">利用規約</a> ·
-  <a href="https://discord.gg/tripoai"><b>Discord</b></a>
+  <a href="README.md">English</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a><br>
+  <a href="https://github.com/nanocle/Charakuru/releases">ダウンロード</a> ·
+  <a href="https://www.tripo3d.ai/ja/3d-tools/3d-avatar-maker-by-nano-charakuru">公式ページ</a> ·
+  <a href="https://discord.gg/tripoai">Discord</a> ·
+  <a href="#ライセンス">ライセンス</a>
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-22d3ee">
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-22%2B-5fa04e">
+  <img alt="version" src="https://img.shields.io/badge/version-2.0.0-22d3ee">
   <img alt="output" src="https://img.shields.io/badge/output-VRM%201.0-a78bfa">
+  <img alt="agent" src="https://img.shields.io/badge/agent-Claude%20Code%20%7C%20Codex-f97316">
   <img alt="license" src="https://img.shields.io/badge/license-source--available-64748b">
 </p>
 
-## 💬 Discordコミュニティに参加しよう！
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/readme/showcase-dance.gif" alt="きゃらくるで制作したアバターがダンスする様子" width="100%"></td>
+    <td width="50%"><img src="docs/images/readme/showcase-lobby.gif" alt="きゃらくるで制作したアバターをゲームのロビー画面に表示した例" width="100%"></td>
+  </tr>
+</table>
+<p align="center"><sub>きゃらくるで制作したアバターの作例</sub></p>
 
-Tripo公式Discordサーバーに、**きゃらくる専用カテゴリ**を用意していただきました！
+## きゃらくるとは
 
-使い方の質問やフィードバック、きゃらくるで作ったアバターや作品の共有などにご利用ください。開発者のNano（ナノ）や、ほかのクリエイターとの雑談・交流も歓迎です！
+きゃらくるは、キャラクターの全身画像1枚から VRM 1.0 のアバターを制作するためのキットです。PC で起動してブラウザで操作する制作アプリと、AI エージェント（Claude Code または Codex）が使う制作手順（Skills）で構成されています。
 
-きゃらくるを使ったコンテストなど、今後のイベントの告知もこちらで行う予定です。これから使ってみたい方も、制作中の方も、お気軽にどうぞ！
+制作は7つの工程に分かれています。画像の生成、Tripo による 3D モデル化、組み立て、骨と揺れものの設定、表情の作成はエージェントが Skills に沿って行います。利用者はアプリで各工程の結果を確認し、修正点を伝えて次の工程を依頼します。
 
-**[👉 Tripo公式Discordに参加する](https://discord.gg/tripoai)**
+完成したアバターは、骨・揺れもの・表情を含む VRM 1.0 のファイルとして書き出せます。VRM に対応した配信ソフトやビューアなどで使えます。
 
-参加後は、きゃらくる専用カテゴリへ！
-
-## きゃらくるとは？
-
-Tripoのスマートメッシュを活用した、キャラクターモデリング支援キットです。
-
-現状Tripoだけでは高品質なキャラクターモデリングは難しく、かならずワークフローの研究やBlenderの知識などが必須でしたが、このキットはそれを解決します。
-
-Nanoが発案した独自のワークフローをローカルアプリやエージェントのSkillsに詰め込み、それをユーザーが再現できる形で配布しています。
-Tripoの操作やBlenderの操作、リギングなどの難しいセットアップをGPT-6.1 SolやGPT-6 Astraに任せることができます。
-
-人間がまだ必要な工程もありますが、Blenderを扱う必要は無く、すべてローカルアプリの簡単な操作で実現できます。
-AIエージェントへの丸投げほど非現実的でもなく、すべて人力ほど難しくもない、いい感じのバランスを目指した実用的なキットです！
-
-敷居は少し高めかも。
-「ここが難しい」とか「ここが分かりづらい」とかあればissueにご意見いただけますと幸いです！
-
-全身が映っている1枚絵を用意するだけでVRMモデルの製作が行えます。
-
-> [!WARNING]
-> **このキットは開発途中です。**
->
-> ドキュメントの整備が追いついていない部分や、不具合、まだ足りない機能があります。ご了承ください。
->
-> **この説明はAIが書いたものです。**
->
-> 人が読むには少し分かりにくいところがあります。このリポジトリ（配布ZIPの場合は展開したフォルダ）を Codex や Claude Code などのコーディングエージェントに読み込ませて、エージェントと対話しながらキットを理解するのがおすすめです。
->
-> 例：「README.ja.md と AGENTS.md を読んで、このキットで何ができるか教えて」
-
-<p align="center">
-  <img src="docs/images/ja/overview-strip.jpg" alt="元絵から8枚の画像、3Dモデル、動作確認までの流れ" width="100%">
-</p>
-<p align="center"><sub>作例：海月 みる。左から、元絵 → エージェントが描いた8枚の画像 → 3Dモデル → アプリの動作確認。</sub></p>
-
----
-
-## どんなふうに進むか
-
-制作は、**アプリでの確認**と**チャットでの依頼**を5回くり返して進みます。
-
-<p align="center">
-  <img src="docs/images/ja/workflow.svg" alt="制作の流れ：あなたが確認し、エージェントが作業する" width="760">
-</p>
-
-1. アプリで確認したら「次へ」のボタンを押し、表示された**依頼文をコピー**します。
-2. エージェント（Codex）とのチャットに貼り付けて送ります。
-3. エージェントが作業を終えると、アプリが自動で最新の状態に切り替わり、次の確認地点で止まります。
-
-ファイルの書き出しや読み込み、保存のやり直しは必要ありません。確認地点ではエージェントが勝手に先へ進まず、候補の決定もあなたが行います。
-
-モデル候補はモーダルで比較し、モデル編集の「モデル候補を選ぶ」から再表示できます。モデル編集はバランス調整に集中し、三面図の大きさと足元の高さは3方向で連動します。テクスチャ生成後に別の候補を採用すると、元のプロジェクトを残してコピーに分岐します。完成VRMは動作確認画面の最後から保存します。
+### 特徴
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/ja/05-images-front.jpg" alt="8枚の画像を確認する画面"></td>
-    <td width="33%"><img src="docs/images/ja/11-candidates-decided.jpg" alt="頭と体の3D候補を選ぶ画面"></td>
-    <td width="33%"><img src="docs/images/ja/17-review-walk.jpg" alt="歩行モーションで動きを確認する画面"></td>
+    <td width="50%" valign="top">
+      <b>📚 制作手順を Skills として収録</b><br><br>
+      Tripo で生成したモデルを VRM のアバターにするには、パーツの分割、UV、テクスチャ、骨、ウェイト、揺れもの、表情の作業と、その順序や設定の知識が必要です。きゃらくるでは、作者が検証した手順を Skills にまとめています。エージェントはこの手順に沿って作業します。
+    </td>
+    <td width="50%" valign="top">
+      <b>🧰 Blender の操作はエージェントが担当</b><br><br>
+      骨や揺れもの、表情の設定と VRM の書き出しには Blender を使いますが、操作はエージェントが行います。利用者が Blender を開いて作業する工程はありません。
+    </td>
   </tr>
   <tr>
-    <td><b>画像を確認</b><br><sub>頭（髪込み）と体を4方向ずつ。1枚だけ直す依頼もできます。</sub></td>
-    <td><b>3Dの候補を選ぶ</b><br><sub>頭と体それぞれ4つの候補を回して見比べます。</sub></td>
-    <td><b>動きを確認</b><br><sub>歩行モーションで肩や膝の曲がり方を確かめます。</sub></td>
+    <td width="50%" valign="top">
+      <b>👀 工程ごとに結果を確認して進める</b><br><br>
+      エージェントは1つの工程を終えると止まり、結果がアプリに表示されます。利用者は内容を確認してから次の工程を依頼します。画像に印を付けて描き直しを頼む、頭と体のメッシュを片方だけ作り直す、といった部分的なやり直しもできます。
+    </td>
+    <td width="50%" valign="top">
+      <b>💾 データは PC 内に保存</b><br><br>
+      制作アプリは PC 上で起動し、キャラクターは自動で保存されます。Tripo とエージェントは利用者自身のアカウントで使います。
+    </td>
   </tr>
 </table>
 
-## 設計の考え方
+### 完成するモデル
+
+完成するモデルは約10万ポリゴンです。Tripo の Smart Mesh で生成した四角面ベースのメッシュを使うため、面の流れが整っており、Blender などでの編集にも向いています。ポリゴン数を抑えた軽量なモデルなので、ゲームやダンス動画などにも使えます。
 
 <p align="center">
-  <img src="docs/images/ja/kit-structure.svg" alt="アプリ、project.charakit、エージェントの関係" width="760">
+  <img src="docs/images/readme/model-luna-layout.jpg" alt="全身・顔・下半身の3枚で、テクスチャ表示とワイヤーフレームを左右で比べたレイアウト" width="100%"><br>
+  <sub>白雪 ルナ（各画像の左：完成したモデル／右：グレー表示とワイヤーフレーム）</sub>
 </p>
 
-- **人は判断、エージェントは作業。** あなたの担当は、元絵の登録、画像の確認、候補の決定、頭身の調整、動作確認の5つです。その間の分離・分類・書き出し・登録はエージェントが行い、あなたの宿題にしません。
-- **確認地点で必ず止まる。** 候補をどれにするかをエージェントが決めることはありません。見た目の判断が必要な場面では、エージェントが画面を示して確認を求めます。
-- **制作の記録は1つ。** プロジェクトは `project.charakit` 1つに保存され、日付付きのコピーや「final2」のようなファイルは増えません。アプリを同じフォルダから起動し直すと、前回の続きが開きます。
-- **手元で動く。** アプリはパソコン上で起動するローカルアプリで、`npm install` なしで動きます。画像生成やTripoなどの外部サービスは、あなた自身のアカウントで使います。
+### 制作の流れ
+
+| | 工程 | 内容 |
+| :---: | --- | --- |
+| <img src="docs/images/readme/ja/1-source.jpg" width="180" alt="元絵"> | **1. 元絵** | キャラクターの画像を読み込み、残したい特徴を書きます。 |
+| <img src="docs/images/readme/ja/2-images.jpg" width="180" alt="画像"> | **2. 画像** | エージェントが頭と体を4方向ずつ、計8枚描きます。利用者が確認し、必要なら描き直しを依頼します。 |
+| <img src="docs/images/readme/ja/3-mesh-check.jpg" width="180" alt="メッシュ確認"> | **3. メッシュ確認** | エージェントが Tripo で頭と体の 3D モデルを作ります。利用者が回転させて確認し、決定します。 |
+| <img src="docs/images/readme/ja/4-proportions.jpg" width="180" alt="頭身"> | **4. 頭身** | エージェントが分割・UV・テクスチャを済ませて組み立てます。利用者が頭と体の大きさと位置を合わせます。 |
+| <img src="docs/images/readme/ja/5-rigging.jpg" width="180" alt="リギング"> | **5. リギング** | エージェントが骨とウェイト、揺れものを設定します。利用者が関節や揺れものを動かして確認します。 |
+| <img src="docs/images/readme/ja/6-expressions.jpg" width="180" alt="表情"> | **6. 表情** | エージェントが表情と口の形を作ります。利用者が1つずつ確認し、必要なら作り直しを依頼します。 |
+| <img src="docs/images/readme/ja/7-test.jpg" width="180" alt="動作確認"> | **7. 動作確認** | 利用者がモーションで動きを確認し、モデル情報を入れて完成にします。 |
+
+完成後は、VRM の書き出しや、色・形・揺れもの・表情の手直しの依頼ができます。各画面の詳しい説明は、このページの最後の「[画面](#画面)」にあります。
 
 ## 必要なもの
 
-| | 用途 |
+| | |
 | --- | --- |
-| **Node.js 22 以上** | アプリの起動に使います。 |
-| **デスクトップの Chromium 系ブラウザー**（Chrome など） | アプリを開きます。 |
-| **Codex**（画像生成とブラウザー操作が使える環境） | 制作を担当するエージェントです。画像を描き、Tripoをブラウザーで操作し、Blenderを動かします。 |
-| **Tripo のアカウント**（ログイン済みのブラウザー） | 3Dモデルの候補生成、テクスチャの再生成、リギングに使います。 |
-| **Blender 5.2**、**VRM Add-on for Blender**、**Blender MCP** | ウェイト、揺れもの、VRMの書き出しに使います。 |
-| **自分が使ってよい元絵** | PNG / JPEG / WebP、20MBまで。全身の分かる設定画のようなものが向いています。 |
+| 💻 PC | Windows または macOS |
+| 🤖 エージェント | Claude Code または Codex |
+| 🧊 Tripo Studio のアカウント | 3D モデルの生成に Tripo のクレジットを使います |
+| 🖼️ 画像 | 使用権のある、好きなキャラクターの全身が写った画像（PNG・JPEG・WebP） |
 
-外部サービスのアカウント、利用条件、料金・クレジットはそれぞれのサービスのものです。足りない準備は、エージェントが最初に確認して教えてくれます。
+アプリの実行に必要な Node.js、Blender、VRM Add-on for Blender、Tripo Studio MCP（Claude Code の場合は Claude in Chrome も）は、エージェントが確認して準備します。
 
 ## はじめかた
 
-1. [Releases](https://github.com/nanocle/Charakuru/releases) から **`charakuru-1.1.0-….zip`** をダウンロードし、書き込みできる好きなフォルダに展開します。<br><sub>※ GitHubが自動で付ける「Source code」のZIPは説明文書だけで、キットは入っていません。</sub>
-2. Codex で展開したフォルダを開き、次のように頼みます。
+> [!TIP]
+> **Tripo のサブスクにこれから初めて入る場合**<br>
+> 以下のきゃらくるからの招待リンクで登録すると、**サブスク初月60%OFF＋追加500クレジット**の特典がGETできます！<br>
+> 特典の詳細や条件は、リンク先で確認してください。
+>
+> <a href="https://tripo.pxf.io/ZVeGLR?p.invite_code=IVLLEH"><img alt="招待リンクで登録する" src="https://img.shields.io/badge/%E6%8B%9B%E5%BE%85%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%A7%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B-Tripo%20Studio-facc15?style=for-the-badge"></a>
+
+1. Claude Code か Codex に、次のように依頼します。
 
    ```text
-   ルートAGENTS.mdを読んで、このキットでキャラクター制作を始めたい
+   https://github.com/nanocle/Charakuru のキットを準備して、アプリを起動してください。
    ```
 
-3. エージェントが環境を確認してアプリを起動します。表示された `http://127.0.0.1:8766` をブラウザーで開けば準備完了です。
-
-自分で起動する場合は、展開したフォルダで `npm start` を実行します。アプリは最初は英語で表示されます。左下の **Settings** を開き、**Language** の選択欄で日本語・English・한국어・简体中文を選べます。依頼文とエージェントの説明・進捗・結果は選択言語に合わせます。
-
-続きは **[チュートリアル](docs/tutorial.ja.md)** で、1体目を作り終えるまでの手順を画面つきで説明しています。
-
-新しい依頼文は、Windows の Codex が旧形式の `start` とURLをURL起動命令と誤判定しないよう、開始命令に `begin` を使います。古い依頼文が `blocked by policy` と拒否された場合は、[復旧手順](docs/tutorial.ja.md#windows-の-codex-で開始コマンドが拒否される)を確認し、更新済みキットのアプリから依頼文をコピーし直してください。
-
-## キットの中身
-
-| | |
-| --- | --- |
-| `AGENTS.md` | エージェントが最初に読む入口です。必要な環境、工程、保存のルールをまとめています。 |
-| `public/`、`server.mjs` | 確認用のローカルアプリです。 |
-| `skills/` | 制作工程に使う9つのSkillsです。 |
-| `scripts/` | エージェントがプロジェクトを更新するためのスクリプトです。 |
-| `assets/donor/weighted-body.blend` | ウェイト転送に使う素体です。 |
-| `docs/` | チュートリアル、動作確認の使い方、日本語・英語・韓国語・簡体字中国語の利用規約の解説です。 |
+2. エージェントがキットのダウンロード、必要なツールの準備、アプリの起動を行います。インストールやコマンド実行の確認が表示されたら、内容を確かめて許可します。Tripo Studio MCP へのサインインは利用者が行います。
+3. ブラウザでアプリが開きます。最初の1回だけ、使うエージェントと画像の作り方を選びます。
+4. ホームの「新しく作る」から画像を読み込みます。
 
 <details>
-<summary>9つのSkills</summary>
+<summary><b>エージェント向け：キットの準備</b></summary>
 
-| Skill | 使う場面 |
-| --- | --- |
-| `charakit-project` | プロジェクトファイルの検査・読み込み・更新 |
-| `character-parts-images` | 元絵から頭（髪込み）と体を4方向ずつ、計8枚描く |
-| `character-three-views` | バランス調整用の全身三面図の制作 |
-| `character-material-brushup` | 形とデザインを保ったまま、塗りと質感を仕上げる |
-| `tripo-agent-workflow` | Tripoでの候補生成、部位の分類、UV展開とテクスチャ、リギング |
-| `tripo-studio-download` | Tripo Studioから書き出したモデルの受け取りと保存ファイルの確認 |
-| `avatar-weight-transfer` | 揺れものの分離と、素体からのウェイト転送 |
-| `avatar-spring-setup` | 髪や衣装の揺れもの設定と、VRMの書き出し・確認 |
-| `tripo-character-setup` | 関節の目印を自分で置く詳しいリギング（選んだときだけ使う） |
+1. [Releases](https://github.com/nanocle/Charakuru/releases) から最新の `charakuru-<版>-….zip` をダウンロードします。GitHub が自動で付ける「Source code」の ZIP にはキットが入っていません。
+2. 同期フォルダ（OneDrive・Dropbox・iCloud Drive など）の外の、短いパスに展開します（例：`C:\charakuru`、`~/charakuru`）。
+3. 次のものを確認します。インストールが必要な場合は、先にユーザーの許可を得ます。
+   - Node.js 22 以上
+   - Blender 5.2 以上と VRM Add-on for Blender
+   - Tripo Studio MCP（サインインはユーザーが行います）
+   - Claude Code の場合は Claude in Chrome（Tripo Studio での画像生成に使います）
+
+   詳細：[Claude Code の準備](docs/setup-claude.ja.md) ／ [Codex の準備](docs/setup-codex.ja.md)
+4. `start-windows.cmd`（Windows）か `start-mac.command`（macOS）、またはキットのフォルダで `npm start` を実行してアプリを起動します。アプリは `http://127.0.0.1:8766/app/` で開きます。起動したウィンドウは閉じません。
+5. キットのフォルダの `AGENTS.md` を読みます。そのあと、アプリの「新しく作る」から画像を読み込むようユーザーに伝えます。以降の依頼は、アプリがコピーした依頼文としてユーザーから届きます。
 
 </details>
 
-## 現在の制約
+## 依頼のしかた
 
-- 依頼文をコピーしただけではエージェントは動きません。チャットに貼って送ってください。作業中はアプリを開いたままにします。
-- 新しく作るキャラクターは通常の顔・固定視線から始まります。任意の「表情制作」タブで表情を制作・読み込みできます。視線の動きは含みません。
-- 動作確認は、モデル情報が未登録でも検査済みVRMを自動表示します。歩行と物理は最初から有効です。見た目の良し悪しはあなたが判断します。
-- 「VRMを書き出す」でモデル情報の画面を開きます。モデル名・作者名・利用条件を確認し、「登録して書き出す」で情報の保存とダウンロードまで進みます。形状・材質・揺れものは動作確認と同じで、情報はプロジェクトに保存して次回の書き出しで再利用します。依頼文のコピーは不要です。
-- 持ち運ぶときは、`project.charakit` だけでなく、完成した VRM や Blend ファイルの入った制作フォルダもまとめて保管してください。
+各工程の右下にある依頼のボタン（「画像制作を依頼」など）を押すと、依頼文が表示されます。「依頼文をコピー」を押し、Claude Code か Codex のチャットに貼り付けて送ります。依頼文には書き足すこともできます。
 
-## 利用規約
+エージェントが作業している間は、アプリの右側に作業の流れと進み具合が表示されます。作業が終わると、アプリは次の工程の画面に切り替わります。途中で止めるときは「作業を中断する」を押します。その工程の依頼の前に戻ります。同時に作業できるのは1体です。
 
-非商用・商用を問わず、以下の条件内であれば自由にお使いいただけます。
+## 公式ページとコミュニティ
 
-キットの再配布や、キットのコードを利用者へ提供する製品・サービスへの組み込みは、事前にNanoまでご相談ください。
+### 📣 きゃらくる公式ページ
 
-私的な改変や複製はOKです。
+Tripo の公式サイトに、きゃらくるの紹介ページがあります。イベントや特典の情報、関連する商品、ほかの利用者の作例を見られます。ぜひのぞいてみてください。
 
-同梱素材だけを抜き出して外部へ持ち出したり、再配布したりすることは禁止です。
+<a href="https://www.tripo3d.ai/ja/3d-tools/3d-avatar-maker-by-nano-charakuru"><img alt="公式ページを見る" src="https://img.shields.io/badge/%E5%85%AC%E5%BC%8F%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%92%E8%A6%8B%E3%82%8B-tripo3d.ai-111827?style=for-the-badge"></a>
 
-法律で認められる範囲で、このキットの利用によって発生した損害の責任を負いません。
+### 💬 Tripo 公式 Discord
 
-事業全体の年商と累計調達資金が**どちらも1億円未満**であれば、通常のライセンスの条件内で、別途契約や登録なしに利用できます。**どちらかが1億円以上**の場合は、商用・業務利用を開始・継続する前に、Nanoを窓口として権利者等との別途の書面によるライセンス契約を締結してください。売上と調達資金は合算しません。
+<a href="https://discord.gg/tripoai"><img src="docs/images/readme/discord-tripo.jpg" alt="Tripo 公式 Discord" width="100%"></a>
 
-年商は**直近の終了した会計年度**で判定します。会計年度がない場合は直近12か月、まだ会計年度が終了していない場合は開業後の実売上（最大直近12か月）を使い、開業後12か月未満の場合や短い初年度は年換算しません。累計調達資金は年度に関係なく受領時に再確認します。詳しい計算方法と契約のタイミングは[利用規約の解説](docs/license.ja.md)をご覧ください。
+Tripo 公式 Discord に、きゃらくる専用のカテゴリがあります。使い方の質問、作ったアバターの共有、作者（Nano）やほかの利用者との交流に使えます。コンテストなどのイベントの告知もここで行います。ぜひ参加してください。
 
-正式なライセンスは[こちら](LICENSE)をご覧ください。
+<a href="https://discord.gg/tripoai"><img alt="Discord に参加する" src="https://img.shields.io/badge/Discord%20%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%99%E3%82%8B-Tripo%20AI-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+
+## 補足
+
+- **保存場所**：キャラクターはキットのフォルダの外に自動で保存され、キットを新しい版に入れ替えても残ります。Windows は `%APPDATA%\Charakuru\characters`、macOS は `~/Library/Application Support/Charakuru/characters` です。削除したキャラクターは、この中のごみ箱（`.trash`）に移ります。
+- **キットの置き場所**：同期フォルダや長いパスにキットを置くと、ファイルを開けずに作業が失敗することがあります。
+- **ウイルス対策ソフト**：起動ファイルや Blender の動作が止められた場合は、ウイルス対策ソフトの隔離の一覧を確認してください。
+- 表情の作り方の詳細は[表情の制作](docs/expression-authoring.ja.md)にあります。
+
+## ライセンス
+
+- 個人でも仕事でも、無料で使えます。私的な改変や複製もできます。
+- 年商か累計の調達資金が1億円以上の事業者は、仕事で使う前に別途の契約が必要です。
+- 作ったモデルは自由に使えます。販売や配布もでき、BOOTH や ELYTH にも出せます。
+- キットの再配布と、ほかの製品・サービスへの組み込みは、現在禁止しています。
+- 同梱素材だけを抜き出して持ち出したり、再配布したりすることはできません。
+
+正式な条件は [LICENSE](LICENSE)（英語）です。詳しくは[利用規約の解説](docs/license.ja.md)をご覧ください。不明な点は divedesign.info@gmail.com までお問い合わせください。
 
 ## 不具合の報告
 
-うまくいかなかった工程や改善案は、[報告方法](CONTRIBUTING.md) に沿って [Issues](https://github.com/nanocle/Charakuru/issues) へお願いします。プルリクエストは受け付けていません。
+きゃらくるは開発中のキットです。うまくいかなかった工程や改善案は、[報告のしかた](CONTRIBUTING.md)に沿って [Issues](https://github.com/nanocle/Charakuru/issues) へお願いします。プルリクエストは受け付けていません。
+
+## 画面
+
+各画面でできることをまとめています。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/home.jpg" alt="ホーム画面" width="100%"><br>
+      <b>ホーム</b><br>
+      作ったキャラクターの一覧と、選んだキャラクターの 3D 表示が並ぶ画面です。「新しく作る」でキャラクターを追加し、「開く」で作業中の工程か、完成したキャラクターのプレビューを開きます。名前の変更、複製、削除もここで行います。
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/1-source.jpg" alt="元絵の工程" width="100%"><br>
+      <b>1. 元絵</b><br>
+      キャラクターの画像を読み込みます。「残したい特徴」には、画像を描くときに守ってほしい点（例：左右で目の色が違う）を書きます。「画像制作を依頼」で次の工程を依頼します。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/2-images.jpg" alt="画像の工程" width="100%"><br>
+      <b>2. 画像</b><br>
+      エージェントが描いた、頭と体の正面・左・右・背面の8枚を、元絵と並べて確認します。直したい画像には印を付けて修正内容を書き、描き直しを依頼できます。「メッシュ制作を依頼」で、8枚から 3D モデルを作る工程に進みます。
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/3-mesh-check.jpg" alt="メッシュ確認の工程" width="100%"><br>
+      <b>3. メッシュ確認</b><br>
+      Tripo で作った頭と体のメッシュを、回転させて確認します。頂点数・ポリゴン数・マテリアル数も表示されます。頭か体の片方だけを作り直すこともできます。「この組み合わせで決定」で、分割・UV・テクスチャ・組み立ての作業に進みます。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/4-proportions.jpg" alt="頭身の工程" width="100%"><br>
+      <b>4. 頭身</b><br>
+      色の付いたモデルで、頭と体の大きさと位置を合わせます。自由視点・正面・横の3つの表示と身長の目盛りがあり、身長の指定、数値での調整、三面図や元絵との比較もできます。「この頭身でリギングを依頼」で骨入れの工程に進みます。
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/5-rigging.jpg" alt="リギングの工程" width="100%"><br>
+      <b>5. リギング</b><br>
+      標準の骨と、髪やスカートなどの揺れものの骨を、表示を切り替えて確認します。腕・ひじ・ひざ・体のひねり・首のかしげをスライダーで動かし、関節の変形を確かめられます。揺れものの動きも確認できます。「表情制作を依頼」で次の工程に進みます。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/6-expressions.jpg" alt="表情の工程" width="100%"><br>
+      <b>6. 表情</b><br>
+      笑顔・怒り・悲しみ・驚き・まばたき・ウインクなどの表情を、顔のアップで1つずつ確認します。表情の強さの調整、口の形（あ・い・う・え・お）の確認と通し再生、自動まばたきの確認ができます。直したいところがあれば内容を書いて「表情を作り直す」を、問題がなければ「動作確認に進む」を押します。
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/7-test.jpg" alt="動作確認の工程" width="100%"><br>
+      <b>7. 動作確認</b><br>
+      歩く・待機などのモーションを再生し、全身や顔の動きを確認します。手持ちの VRMA モーションを登録して試すこともできます。名前・作者・利用条件などの VRM のモデル情報を入力し、「完成にする」で制作を終えます。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/preview.jpg" alt="完成後のプレビュー" width="100%"><br>
+      <b>プレビュー</b><br>
+      完成したキャラクターで、モーションと表情を試せます。「VRMを書き出す」で VRM 1.0 のファイルを保存します。「作り直す…」から工程を選んでやり直すこともできます。元のキャラクターを残し、コピーで作り直すこともできます。
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/free-request.jpg" alt="自由依頼の画面" width="100%"><br>
+      <b>自由依頼</b><br>
+      完成後の手直しをエージェントに依頼する画面です。「色や柄を変える」「形を少し直す」「揺れものを調整」「表情を足す・直す」「そのほか」から種類を選び、内容を書いて依頼します。今の画面の画像を依頼に添付できます。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/readme/ja/settings.jpg" alt="設定の画面" width="100%"><br>
+      <b>設定</b><br>
+      言語（日本語・英語・韓国語・簡体字中国語）、テーマ（ライト・ダーク）、使うエージェント（Claude・Codex）、画像の作り方（Tripo の画像生成・自分の画像生成）を切り替えます。キャラクターの保存場所もここで確認できます。キャラクターの色によって見やすさが変わるため、見づらいときはテーマを切り替えてください。
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
+</table>
 
 ---
 
 <p align="center"><sub>Made by Nano（ナノ） · sponsored by Tripo</sub></p>
-
-## 表情制作
-
-リギングの次にある「表情制作」タブの最上部から、エージェントへの依頼文をコピーできます。VRM 0.x／1.0・GLBを読み込むか、キャラキットを開き直し、表情一覧から選んで強度・最小値・最大値を調整します。表情がなければ調整欄は無効です。複数の表情を組み合わせて確認でき、読み込んだ元モデル・選択・調整値をキットに保存します。独自の表情名も保持します。このプレビュー設定で元VRMは書き換えません。
-
-Codexが同梱知識と道具を使い、皮膚だけの目マスク、上下を分けた口縁の動き、独立した眉のポーズを転送します。対応はエージェントがモデルを見て決め、比較とBlender編集で自然で可愛い表情へ仕上げます。同梱は8眼・10口・5眉です。固定多方向撮影・途中強度・重ね合わせを使い、転送や保存の成功を見た目の合格にはしません。元の形状・UV・材質・既存表情を保持し、任意のBlend・GLB・比較資料を同じプロジェクトへ返します。既存VRMは変更しません。[説明](docs/expression-authoring.ja.md)を参照してください。Blender 5.2以降とMToon表示用VRM Add-onを使い、局所の仕上げにはComputer Useも使えます。表情素材はキット制作者本人の制作物で、他の同梱素材と同じく素材単体の持ち出し・再配布は禁止です。

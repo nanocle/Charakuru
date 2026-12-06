@@ -1,258 +1,130 @@
-# Tutorial: make your first VRM avatar
+# Tutorial: your first character
 
-[README](../README.md) · [日本語](tutorial.ja.md) · [한국어](tutorial.ko.md) · [简体中文](tutorial.zh-CN.md)
+[日本語](tutorial.ja.md) · [한국어](tutorial.ko.md) · [简体中文](tutorial.zh-CN.md) · [README](../README.md)
 
-> [!WARNING]
-> **This kit is still in development.**
->
-> Some documentation hasn't caught up yet, and there are bugs and missing features. Thank you for your understanding.
->
-> **These docs were written by AI.**
->
-> They can be a little hard for people to read. We recommend opening this repository (or the extracted release folder) in a coding agent such as Codex or Claude Code, and learning about the kit by talking with the agent.
->
-> For example: "Read README.md and AGENTS.md and tell me what this kit can do."
+This walks through one character, from a single picture to an exported VRM file. If you have not set things up yet (Node.js, Blender, your agent and the Tripo Studio MCP), first read the [README](../README.md#what-you-need) and the setup guide for your agent ([Claude Code](setup-claude.md) / [Codex](setup-codex.md)).
 
-This tutorial walks through the whole process, from one illustration to a finished VRM avatar. The example character is 海月 みる (Miru Umitsuki).
+The screenshots show sample characters; yours will look different.
 
-Each step has two parts:
+## 0. Start the app
 
-- **👤 What you do**: buttons to press and things to look at in the app. Follow them in order.
-- **🤖 What the agent does**: what the agent works on after you hand over the request. This is just for reading.
+Double-click `start-windows.cmd` (Windows) or `start-mac.command` (macOS) in the kit folder, and the app opens in your browser. Keep the window that opens with it until you are done.
 
-<p align="center"><img src="images/en/workflow.svg" alt="Workflow" width="720"></p>
+The first time, the app asks which agent you use and, for Claude, how images are made. Choose and click **Start**. The language switch at the top right offers 日本語, English, 한국어 and 简体中文.
 
-## Contents
+![The first-launch question: choose Claude or Codex](images/en/first-launch.jpg)
 
-0. [What to prepare](#0-what-to-prepare)
-1. [Start the kit](#1-start-the-kit)
-2. [Load the illustration and request 8 images](#2-load-the-illustration-and-request-8-images)
-3. [Review the 8 images](#3-review-the-8-images)
-4. [Choose the head and body 3D candidates](#4-choose-the-head-and-body-3d-candidates)
-5. [Adjust the proportions](#5-adjust-the-proportions)
-6. [Review the completed VRM](#6-review-the-completed-vrm)
-7. [Save the VRM](#7-save-the-vrm)
-- [Saving and resuming](#saving-and-resuming) · [Troubleshooting](#troubleshooting)
+## 1. Create a character
 
----
+Click **New** at the top right of the home screen. A new character is created and its **Source** step opens.
 
-## 0. What to prepare
+The selected character stands on the display stand in the middle of the home screen. As the work goes on, it grows from an acrylic stand of the picture into a 3D model and then a moving character. The card's "…" menu lets you rename, change the thumbnail, duplicate or delete.
 
-Set up the tools listed under [What you need](../README.md#what-you-need) in the README. The agent checks your setup in step 1, so you can start even if something is missing.
+![The home screen: a character on the stand, the list of characters on the right](images/en/home.jpg)
 
-Two more things make the process smoother:
+## 2. Source: load the picture
 
-- **The illustration**: PNG / JPEG / WebP, up to 20 MB. A full-body picture showing hairstyle, outfit and shoes works best. A character sheet with a close-up of the face or a back view is fine too. Use an illustration you are allowed to use.
-- **Information for the VRM**: model name, author name and usage terms (whether others may use it, commercial use, redistribution, modification). Enter these in the app when exporting, after motion review.
+Click the middle of the screen or drag a picture onto it (PNG, JPEG or WebP). It works best when the picture shows the whole body, only one character, with limbs and hair not covering the body much, on a plain background.
 
-## 1. Start the kit
+In **Features to keep** on the right, write what matters in the picture (for example "the eyes have different colours"). The images will keep it.
 
-**👤 What you do**
+![The source step: the picture on the left, the features to keep on the right](images/en/source.jpg)
 
-1. Download `charakuru-1.1.0-….zip` from [Releases](https://github.com/nanocle/Charakuru/releases) and extract it to a folder you can write to. Not the "Source code" ZIP.
-2. Open the extracted folder in Codex and ask:
-   ```text
-   Read the root AGENTS.md and help me start creating a character with this kit.
-   ```
-3. When the agent has started the app, open `http://127.0.0.1:8766` in your browser.
+When you are ready, click **Request the images** at the bottom right.
 
-**🤖 What the agent does**
+## 3. Ask the agent
 
-It reads `AGENTS.md` and checks whether Node.js, image generation, browser control, Blender and the rest are available. If something is missing, it tells you. Then it starts the app. When opening the app or Tripo, it uses your existing browser and tabs. If the page is not open, it adds a tab in the same browser; it starts a new browser only when none is open. If browser control needs a connection, it asks you to connect that browser.
+A request button opens a confirmation dialog that shows the next step and, in one line, what will happen. Open **View or edit the request** to read the request text or add to it.
 
-<p align="center"><img src="images/en/01-start.jpg" alt="The Image library screen right after starting" width="860"></p>
+![The request dialog with the request text open](images/en/request.jpg)
 
-The menu on the left shows the stages, from top to bottom: **Image library → Model editor → Rigging → Motion check**. **New / Open / Save** at the top right handle the project.
+Click **Copy the request**, paste it into the Claude Code or Codex chat, and send it. The command in the request runs in the kit folder, so have the kit folder open in your agent.
 
-> [!TIP]
-> To start the app yourself, run `npm start` in the extracted folder. No `npm install` is needed. To change the UI language, open **Settings** at the bottom left and select English, 日本語, 한국어 or 简体中文 under **Language**.
+When the agent starts, the app shows **Waiting for the agent** and locks. The right side lists the work steps with the current one, and the bottom shows the progress. When it is done, "Done" appears and the next step opens.
 
-### How to send a request (same for every step)
+![The agent at work: the work steps on the right](images/en/working.jpg)
 
-Every step below uses the same routine.
+- To stop, click **Stop the work**. The step goes back to before the request (it cannot resume midway). Stop the work in the agent chat as well.
+- If the work fails, the reason is shown and the character stays on its step. Read the reason and ask again.
+- One character can be worked on at a time.
 
-1. Press the step's continue button (for example **Request images** at the top right). A request window opens.
-2. Press **Copy prompt**.
-3. Paste it into your Codex chat and send it. **Copying alone does not start the agent.**
-4. Keep the app open while the agent works. Its progress appears under the page heading.
-5. When it's done, the app shows "Work is ready for your review." and switches to the new state on its own.
+## 4. Images: check the 8 views
 
-<p align="center"><img src="images/en/03-request-images.jpg" alt="The request window" width="860"></p>
+The agent draws the head (with hair) and the body (in a T-pose) from the front, left, right and back: 8 images in all.
 
-> [!NOTE]
-> Select English, 日本語, 한국어 or 简体中文 in Settings → Language. Copied requests and agent reports use that language. User names, notes and paths remain unchanged.
+Click an image to see it large and mark it. The tools at the top are select, pen, circle, arrow, comment, erase and the mark colour. **Side by side with the source** compares it with your picture. Each mark adds a numbered field on the right: write what to fix there. To have one image redrawn from scratch, click **Redo the whole image**.
 
-## 2. Load the illustration and request 8 images
+![An image with marks, and the fixes written on the right](images/en/image-marks.jpg)
 
-**👤 What you do**
+- If something needs fixing, click **Request the fixes**. Only the marked images are redrawn (all 8 images in one request).
+- If the 8 images are fine, click **Request the meshes** (with no marks left).
 
-1. Open **Image library** in the left menu.
-2. In the illustration area, press **Load original illustration** and choose your file.
-3. Press **Request images** (top right) or **Request image work ↗** (below the illustration), copy the request and send it in the chat.
+## 5. Mesh check: check the meshes
 
-<p align="center"><img src="images/en/02-original.jpg" alt="The illustration loaded" width="860"></p>
+The agent makes one head and one body in 3D with Tripo.
 
-**🤖 What the agent does**
+Watch the slowly turning models for holes or missing parts. At the top right you can show the wireframe or enlarge the view. The right side shows the model's numbers (vertices, triangles, materials).
 
-Based on the illustration, it paints the **head (with hair)** and the **body with the outfit**, each from four views: front, left, right and back. That makes 8 images. The original illustration remains the design source for the part images. After those are finished, the agent creates full-body front, own-right-side and back balance references from the original and finished parts, and adds them to the same project.
+![The mesh check step: the head and body side by side](images/en/candidates.jpg)
 
-- The head is straightened, with a calm, closed-mouth expression.
-- The body is posed in a T-pose with arms out to the sides.
-- Hair, skin and clothing are painted to the same level of finish as a completed character illustration.
-- Each image is added to the project together with the prompt used for it.
+- To make only the head or the body again, click **Remake the head** or **Remake the body**.
+- If they are fine, click **Use this pair**. The agent splits, unwraps, textures and assembles them.
 
-<p align="center"><img src="images/en/04-agent-working.jpg" alt="The agent at work. Progress appears under the heading" width="860"></p>
+## 6. Proportions: fit the size and position
 
-## 3. Review the 8 images
+The assembled model appears in three views: free, front and side. Click the head or the body to select it, then move and scale it with the arrow, sphere and ring handles. The right side shows the height, inseam, shoulder width and head height; **Numbers** lets you type values. You can also overlay the three views of the character and adjust their opacity and position to compare. The small window at the bottom left shows your picture.
 
-**👤 What you do**
+When it looks right, click **Request rigging**. The agent adds the bones and sets up the weights and the swaying parts (hair and clothes).
 
-1. When the agent is done, the head and body images appear side by side. Use **Front / Left / Right / Back** at the top to switch views and look at all 8.
-2. Check for anything off, for example:
-   - Do the hair length, tips and accessories match the illustration?
-   - Do the outfit's patterns, colors and asymmetric parts sit in the right places?
-   - Is any body showing in the head images, or any back hair left in the body images?
-3. To fix a single image, click it to enlarge it and press **Astraに修正を依頼** (request a fix). Copy the request, paste it into the chat, **add what you want changed and where**, then send it.
-4. When all 8 look right, press **Confirm images & continue** and send the request in the chat.
+## 7. Rigging: check the bones and swaying parts
 
-The balance references also appear below the part images. Click to enlarge them and check that the original design and proportions are preserved.
+The rigged model appears. Switch **Standard bones** and **Swaying parts** on and off. With the sliders on the right, move the arms, elbows, knees, body twist and head tilt to see how they bend. **Check the swaying parts** shows the hair and clothes swaying.
 
-<p align="center"><img src="images/en/05-images-front.jpg" alt="Reviewing the 8 images (front)" width="860"></p>
+![The rigging step with the bones and swaying parts shown](images/en/rig.jpg)
 
-<table>
-  <tr>
-    <td width="50%"><img src="images/en/06-images-left.jpg" alt="Switched to the left view"></td>
-    <td width="50%"><img src="images/en/07-image-detail.jpg" alt="An enlarged image"></td>
-  </tr>
-  <tr>
-    <td><sub>Switched to the "Left" view</sub></td>
-    <td><sub>Click to enlarge. You can request a fix for this one image from here</sub></td>
-  </tr>
-</table>
+If it is fine, click **Request expressions**. The agent makes the expressions, puts them on the body and finishes a review VRM.
 
-> [!NOTE]
-> You can also use **Replace** on any image to swap in one you made yourself.
+## 8. Expressions: check the faces
 
-**🤖 What the agent does**
+Pick an expression from the list on the left and the view moves to the face. On the right, change the strength, play the mouth shapes (A, I, U, E, O) through, or let the character blink now and then.
 
-It operates Tripo in the browser and generates **four 3D candidates each for the head and the body** from the four views. It downloads the candidates, adds them to the project and stops for you to choose. Tripo credits start being used from this stage.
+![The expressions step: the list of expressions on the left, strength and mouth shapes on the right](images/en/expressions.jpg)
 
-## 4. Choose the head and body 3D candidates
+- If they are fine, click **Go on to the test drive** (this one moves on right away, without the agent).
+- To change something, write it in **What to change** on the right and click **Redo the expressions**.
 
-**👤 What you do**
+## 9. Test: try it out and finish
 
-1. A comparison dialog opens after candidates are generated. Choose **Head** and switch numbers **1–4**. Reopen it with **Choose model candidates** in the model editor. Reference images are hidden during comparison.
-2. Drag to rotate, or use **Front / Right / Left / Back / Top / 3D** at the top to change the view. Turn on **Wireframe** to see how dense the mesh is.
-3. With the best candidate showing, press **Select this candidate**.
-4. Switch to **Body** and choose one the same way.
-5. When both head and body show "Selected" under **Choose meshes** on the right, press **Confirm meshes & continue** and send the request in the chat.
+Pick a motion on the left (Walk, Idle, Stand still) and the character moves. **Add a motion** loads a VRMA file so you can try your own motions (added motions work with every character). **Body** and **Face** at the top switch the camera.
 
-<table>
-  <tr>
-    <td width="50%"><img src="images/en/09-candidates-head.jpg" alt="Comparing head candidates"></td>
-    <td width="50%"><img src="images/en/11-candidates-decided.jpg" alt="Head and body both selected"></td>
-  </tr>
-  <tr>
-    <td><sub>Switch numbers to compare candidates</sub></td>
-    <td><sub>Continue once both head and body show "Selected"</sub></td>
-  </tr>
-</table>
+In **Model info** on the right, enter the name, and under **More** the author, version, contact and usage terms. A VRM cannot be exported while the author is empty.
 
-> [!NOTE]
-> Viewing a candidate does not select it. Only the one you press **Select this candidate** on is used.
+![The test step with the walking motion](images/en/review.jpg)
 
-After texturing, choosing a different candidate shows an explanation and a **Copy and select this candidate** button. The original .charakit and working Blend remain intact. Parts, textures, rig and springs are rebuilt in the copy. Use **Open original** in Settings to return to the parent project.
+If everything is fine, click **Mark as finished**.
 
-**🤖 What the agent does**
+## 10. Finished: export the VRM
 
-It prepares the chosen head and body for finishing.
+A finished character opens in **Preview**, where you can combine motions and expressions. **Export VRM** at the bottom right saves the VRM file (VRM 1.0). You can also export from the card's "…" menu on the home screen.
 
-- Splits the parts in Tripo and classifies texture groups and spring groups independently.
-- Uses five texture categories: hair, head, upper body, lower body and other accessories. The lower body includes the waist outfit, skirt or trousers, legs and footwear together. Absent hair or accessories are omitted. Large ribbons may be accessories even when attached to clothing. It paints reference images for these same groups.
-- Unwraps the UVs in Tripo and rebuilds the textures at 4K.
-- Assembles the parts and adds them to the project.
+![The preview of a finished character](images/en/preview.jpg)
 
-Even when the skirt and legs are separated for spring motion, they share one lower-body reference set and texture, with the outfit kept as designed. No standalone leg or shoe reference is produced. The assembled skirt remains a separate mesh for spring motion.
+To change it later, switch to **Request** at the top. Choose what kind of change (colours and patterns, small shape fixes, swaying parts, expressions, something else), write the request, and click **Copy the request**. A picture of the current view can be attached.
 
-If some shapes are joined and can't be separated, the agent shows you the spot in an image and asks how to proceed. Answer in the chat.
+![The free request: choose the kind of change and write it](images/en/free-request.jpg)
 
-<p align="center"><img src="images/en/13-agent-working-materials.jpg" alt="Parts and textures in progress" width="860"></p>
+To redo a step, click **Remake…** and choose the step to restart from, and whether to turn this character back or remake a copy.
 
-## 5. Adjust the proportions
+## Looking back at finished steps
 
-**👤 What you do**
+Click a finished step in the step bar to look at that step again ("Looking back" is shown). **Back to the current step** returns.
 
-1. Open **Model editor** to adjust proportions.
-2. Under **Part to adjust**, choose head, hair or body and use the scale and position sliders. Turn on **Move hair together with the head** to move them together.
-3. Switch between the front and right views to check the neck joint and head size. ↶ ↷ undo and redo.
-4. If needed, enter **Target total height (m)** and press **Apply height** to set the overall size. The 1.7 m shown is an example, not a VRM requirement.
-5. When you're happy, press **Confirm proportions & continue** and send the request in the chat.
+## Settings and storage
 
-Reference views are fitted to model height and feet once during proportion editing. Use **Adjust reference views** to compare images against the translucent model. Scaling keeps the feet fixed; front, side and back share character height and foot level, while horizontal offsets stay independent. Each image has a vertical centerline. The modal ruler follows the image's character bounds, excluding transparent margins, and displays its converted height without changing the model's actual size. Position/size locking applies to all three views. You can add, replace, drag and adjust transparency. The side reference is the character's own right side. **Apply** saves changes; **Cancel** or Esc discards them.
+The gear at the top right of the home screen opens the settings: language and theme, agent and how images are made, where characters are kept (**Open**), and **Import a kit** (bringing in a 1.1.x `.charakit`).
 
-<table>
-  <tr>
-    <td width="50%"><img src="images/en/14-placement-front.jpg" alt="Position & size (front)"></td>
-    <td width="50%"><img src="images/en/15-placement-side.jpg" alt="Position & size (side)"></td>
-  </tr>
-</table>
+![The settings](images/en/settings.jpg)
 
-<sub>These screenshots were taken from the finished project, so the part to adjust shows the whole assembled model. In this step you choose head, hair or body instead.</sub>
+Characters are saved automatically, in `%APPDATA%\Charakuru\characters` on Windows and `~/Library/Application Support/Charakuru/characters` on macOS.
 
-**🤖 What the agent does**
-
-- Rigs the head (without hair) and body in Tripo and imports only the bone positions. The visible mesh and textures stay as they are.
-- Transfers weights from the bundled base body and checks how shoulders, elbows and knees bend.
-- Puts the hair back and sets up physics for hair, skirt, ribbons and other swinging parts.
-- Adds a review model to the project and stops at the motion check.
-
-## 6. Review the completed VRM
-
-After rig, weights and springs are set up, the app builds the completed VRM from the saved Blend and automatically checks its structure, MToon, textures and spring response for each part. Appearance is not scored automatically, and an agent's visual approval is not a completion requirement.
-
-**👤 What you do**
-
-1. When work finishes, **Motion preview** automatically shows the checked VRM with physics enabled and **Default (walk)** playing. Model information is not required for review. Loading status and failures appear in the viewer.
-2. Press **Pause** to stop the animation. Grab and drag the model with the mouse to check its hair and outfit springs. Drag the background to move the camera.
-3. Use **Rest pose** to return to the original pose, **Show bones** to inspect the skeleton, and **Reset physics** to reset springs while keeping the model's position and pose.
-4. Choose **Load motion (VRMA)** for another motion. Then switch between the default walk on the left and the loaded motion on the right. Use **Change** to replace the loaded file.
-5. Check the appearance and movement from the front and side. Request specific changes in chat if needed.
-
-The loaded VRMA stays available while the page is open. Reloading returns to the default walk. Poses and model dragging are temporary review controls and do not change the saved VRM.
-
-## 7. Save the VRM
-
-Press **Export VRM** and confirm the model name, authors and usage terms. Press **Save information and export** to save the information and download the VRM. Canceling lets you continue motion review. The shape, materials and springs stay as reviewed; only model information is finalized. No request needs to be copied and no agent export pass is needed. The local app also saves `exports/avatar.vrm` and the editable `exports/avatar.blend`.
-
-Authors and usage conditions are saved with the project and prefilled for future exports. Information changes preserve the displayed model and its physics verification. Changes to the model or spring setup require the updated VRM to pass checks again before it is displayed.
-
----
-
-## Saving and resuming
-
-- When you hand over a request and the agent starts work, the app's current state is saved automatically. To save at other times, press **Save** at the top right.
-- Starting the app again from the same folder reopens the last project.
-- In **Settings**, you can check the **Project location** and **Export a portable copy**.
-- You can go back to earlier stages from the left menu. Just looking doesn't undo anything. If you change images, candidates or placement, the stages after it need to run again.
-- When moving to another computer, keep the whole project folder, including `exports`, not just `project.charakit`.
-
-<p align="center"><img src="images/en/20-settings.jpg" alt="Settings" width="720"></p>
-
-## Troubleshooting
-
-### A start command is blocked by policy in Codex on Windows
-
-We reproduced Codex on Windows mistaking the `start` argument and URL in the old `agent-session.mjs start URL REQUEST_ID` command for a PowerShell URL launch. This kit uses `begin` in new requests to avoid that false positive. You do not need to change Codex permissions for this issue. Saving, input validation and the conditions for starting work are unchanged.
-
-1. If an old request using `start` was rejected, open the app from the updated kit and check the source image or project you want to use.
-2. Copy a new request from the app and send it in chat. Its start command is `agent-session.mjs begin`. Keep the app open.
-3. Once the agent confirms success and `saved: true`, the app saves its latest state and work can begin. If restarting the app or changing the source image invalidated the request, review the app and copy a new request. You do not need to save manually or create another kit file.
-
-This change follows a reproduction of the same rejection reported in [Issue #2](https://github.com/nanocle/Charakuru/issues/2) and [Issue #3](https://github.com/nanocle/Charakuru/issues/3). Codex's [Windows classifier](https://github.com/openai/codex/blob/rust-v0.162.0-alpha.2/codex-rs/shell-command/src/command_safety/windows_dangerous_commands.rs) also checks for `start` and a URL without distinguishing command names from arguments. The old `start` command remains a compatibility alias, but new requests use `begin`. If `begin` is also rejected before launch, the kit's start operation has not run. Stop retrying and report the kit version, Windows and Codex versions, selected permissions setting, and the error summary with personal paths removed.
-
-### Other issues
-
-- **Nothing happens after sending a request**: the request has to be pasted into the chat and sent. Make sure the app is still open.
-- **The work stopped or failed**: the reason is shown on screen. **Reload saved project** reopens the saved state.
-- **The browser blocked a Tripo download**: the agent tells you which file to save by hand. Do just that.
-- **You found a bug**: please report it through [Issues](https://github.com/nanocle/Charakuru/issues), following [the reporting guide](../CONTRIBUTING.md).
+If something does not work, see [Notes](../README.md#notes) in the README.

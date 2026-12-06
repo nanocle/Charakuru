@@ -1,0 +1,57 @@
+# 준비: Codex로 사용하기
+
+[English](setup-codex.md) · [日本語](setup-codex.ja.md) · [简体中文](setup-codex.zh-CN.md) · [Claude Code로 사용하는 경우](setup-claude.ko.md) · [README](../README.ko.md)
+
+Charakuru를 Codex로 사용하기 위한 준비입니다. Codex는 키트의 `AGENTS.md`를 읽습니다. Skills를 Codex에 설치할 필요는 없습니다(요청할 때마다 키트의 `skills/` 안을 직접 읽습니다).
+
+## 1. 설치해 둘 것
+
+| | 용도 |
+| --- | --- |
+| **Node.js 22 이상** | 앱을 실행합니다. [nodejs.org](https://nodejs.org/)에서 LTS 버전을 설치합니다. |
+| **Blender 5.2 이상** | 에이전트가 뼈대, 흔들림 부위, 표정, VRM 내보내기에 사용합니다. 키트가 자동으로 찾습니다. 찾지 못하면 Blender의 위치를 에이전트에게 알려 주세요. |
+| **VRM Add-on for Blender** | Blender에서 VRM을 다루기 위한 애드온입니다. Blender의 확장 기능에서 설치합니다. |
+| **Codex** | 제작을 맡는 에이전트입니다. 이미지는 Codex의 내장 이미지 생성으로 만듭니다. |
+| **Tripo Studio 계정** | 3D 모델의 생성·분할·텍스처·리깅에 사용합니다(아래 2). |
+
+표정 마무리나 자유 요청에서는 에이전트가 Blender 화면을 보고 조작할 수 있습니다(Computer Use). Codex에서 사용할 수 있다면 Blender 조작을 허용해 주세요.
+
+## 2. Tripo Studio MCP를 추가하고 로그인하기
+
+모델의 생성·분할·텍스처·리깅은 Tripo Studio MCP로 합니다(브라우저 화면은 조작하지 않습니다). 다음 순서는 Tripo 공식 안내([Tripo-Studio-MCP](https://github.com/Tripo-Developer/Tripo-Studio-MCP))에 적힌 내용입니다.
+
+1. 터미널에서 다음을 실행합니다(Codex CLI가 필요합니다).
+
+   ```text
+   codex mcp add tripo --url https://msapi.tripo3d.ai/mcp
+   ```
+
+2. 열린 브라우저에서 Tripo 계정에 로그인합니다. 브라우저가 열리지 않거나 이미 등록되어 있으면 `codex mcp login tripo`를 실행합니다.
+3. 로그인 후 Codex에서 새 대화를 엽니다. "Tripo Studio MCP로 최근 모델 목록을 보여 줘"라고 요청해, 목록이 돌아오면 연결된 것입니다(새 계정에서는 빈 목록이어도 정상입니다).
+
+- Tripo Studio MCP는 **개인 계정**으로 사용합니다. 팀(워크스페이스)의 에셋이나 API 키(OpenAPI)와는 별개입니다.
+- 생성·Smart UV·텍스처에는 Tripo 크레딧을 사용하며, 요금제에 따라 쓸 수 없는 기능이 있습니다. 에이전트가 요금제나 크레딧 부족을 알려 오면 Tripo Studio에서 요금제를 확인해 주세요. 에이전트가 요금제나 크레딧을 구매하는 일은 없습니다.
+- Tripo 공식 Skill(`tripo-studio-mcp`)은 없어도 제작할 수 있습니다(키트의 `tripo-agent-workflow`에 호출 방법과 순서가 있습니다).
+
+## 3. 이미지 만드는 방법
+
+Codex는 내장 이미지 생성으로 이미지를 만듭니다. 따로 준비할 것은 없습니다(앱의 "이미지 만드는 방법"은 Claude일 때만 고릅니다).
+
+## 4. 실행하기
+
+- 압축을 푼 폴더의 `start-windows.cmd`(Windows) 또는 `start-mac.command`(macOS)를 더블클릭합니다. 앱이 시작되고 브라우저에서 `http://127.0.0.1:8766/app/`이 열립니다.
+  - 이미 실행 중이면 두 번째를 띄우지 않고 같은 앱을 엽니다.
+  - 8766번을 다른 앱이 쓰고 있으면 8767번부터 차례로 비어 있는 번호를 씁니다.
+  - Node.js가 없거나 22보다 오래되었으면 그 사실을 표시하고 멈춥니다.
+  - 함께 열리는 창을 닫으면 앱도 종료됩니다.
+- **macOS의 경우**: 내려받은 ZIP에서 푼 `start-mac.command`는 처음에 "개발자를 확인할 수 없음"으로 막힐 수 있습니다. Finder에서 오른쪽 클릭(Control+클릭) → "열기"로 엽니다. 그래도 열리지 않으면 터미널에서 `chmod +x start-mac.command`를 실행한 뒤 다시 엽니다.
+- 처음 한 번만 에이전트를 묻습니다. **Codex**를 고릅니다.
+
+## 5. 요청하기
+
+1. Codex에서 **키트 폴더**를 열어 둡니다(요청문의 명령은 키트 폴더에서 실행합니다).
+2. 앱에서 단계의 요청 버튼을 누르고 "요청문 복사"를 누릅니다.
+3. Codex 채팅에 붙여넣어 보냅니다. 에이전트는 요청문의 명령을 실행하고, 그 출력에 있는 지시문과 Skill을 읽고 작업합니다. 진행 상황은 앱에 표시됩니다.
+4. 에이전트가 명령 실행이나 Blender 조작의 허락을 구하면 내용을 확인하고 허용해 주세요.
+
+앱이 실행 중이 아니면 에이전트는 "앱이 실행되지 않았다"고 알리고 멈춥니다. 앱을 실행한 뒤 같은 요청문을 다시 보내 주세요.
